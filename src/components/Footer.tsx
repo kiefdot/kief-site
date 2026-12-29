@@ -158,7 +158,7 @@ export default function Footer() {
           If you hold a heart today, don&rsquo;t throw it quite far away,<br />
           what&rsquo;s real is rare,<br />
           if you&rsquo;re wise enough to care.
-          <cite>Words by Maria</cite>
+          <cite>- Maria</cite>
         </blockquote>
 
         {/* ── BOTTOM BAR ──────────────────────────────────────────────── */}
