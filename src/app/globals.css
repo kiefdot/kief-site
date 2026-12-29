@@ -9,7 +9,7 @@
 :root {
   --bg: #0e0d0b;
   --fg: #f0ede8;
-  --muted: #968f85;
+  --muted: #aaa297;
   --rule: rgba(240, 237, 232, 0.05);
   --accent: #6b7d5c;
   --off-white: #f0ede8;
@@ -38,6 +38,7 @@ body {
   background: var(--bg);
   color: var(--fg);
   font-family: var(--sans);
+  font-size: clamp(1rem, 1.3vw, 1.125rem);
   font-weight: 300;
   letter-spacing: 0.01em;
   line-height: 1.6;
@@ -149,8 +150,8 @@ a {
 
 .eyebrow {
   font-family: var(--sans);
-  font-size: 9px;
-  letter-spacing: 0.35em;
+  font-size: 13px;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--muted);
 }
@@ -394,8 +395,8 @@ a {
   align-items: center;
   gap: 0.75rem;
   font-family: var(--sans);
-  font-size: 9px;
-  letter-spacing: 0.35em;
+  font-size: 13px;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--fg);
   padding-bottom: 3px;
@@ -518,11 +519,11 @@ input[type="range"]::-webkit-slider-thumb {
 
 .kief-nav-links a {
   font-family: var(--sans);
-  font-size: 9px;
+  font-size: 13px;
   font-weight: 300;
-  letter-spacing: 0.3em;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: rgba(240, 237, 232, 0.5);
+  color: rgba(240, 237, 232, 0.85);
   text-decoration: none;
   transition: color 0.25s;
   position: relative;
@@ -642,10 +643,10 @@ input[type="range"]::-webkit-slider-thumb {
   bottom: 2.5rem;
   left: clamp(1.5rem, 8vw, 5rem);
   font-family: var(--sans);
-  font-size: 9px;
-  letter-spacing: 0.3em;
+  font-size: 13px;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: rgba(240, 237, 232, 0.12);
+  color: rgba(240, 237, 232, 0.6);
 }
 
 /* ================================================ */
@@ -676,60 +677,42 @@ input[type="range"]::-webkit-slider-thumb {
 
 /* ── Community email input — max width on mobile ── */
 @media (max-width: 600px) {
-  form[action*="formspree"] {
-    flex-direction: column !important;
-    align-items: center !important;
-    gap: 0.75rem !important;
-  }
-
-  form[action*="formspree"] input[type="email"] {
-    width: 100% !important;
-    max-width: 320px !important;
-    /* Fix: constrain height — was stretching because flex-grow */
-    flex: 0 0 auto !important;
-    height: 48px !important;
-    font-size: 0.9rem !important;
-    padding: 0 1rem !important;
-  }
-
-  form[action*="formspree"] button[type="submit"] {
-    width: 100% !important;
-    max-width: 180px !important;
-    height: 48px !important;
-  }
 }
 
-/* ── Handmade details ─────────────────────────── */
-.stitch { height: 2px; margin: 0; background: repeating-linear-gradient(90deg, rgba(196,181,152,0.45) 0 11px, transparent 11px 19px); }
-.note { font-family: var(--font-hand), cursive; font-size: 1.35rem; color: #c4b598; transform: rotate(-2deg); line-height: 1.3; }
-.sketch { width: 70%; height: 70%; fill: none; stroke: #c4b598; stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; }
-.sketch .run { stroke-dasharray: 5 4; }
-.tag { position: relative; margin: 1rem; background: #e9e2d2; color: #2a261f; display: flex; flex-direction: column; }
-.tag::before { content: ""; position: absolute; top: 0.9rem; left: 50%; width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; background: var(--bg); box-shadow: 0 0 0 3px #c4b598; }
-.tag::after { content: ""; position: absolute; inset: 8px; border: 1px dashed rgba(42,38,31,0.35); pointer-events: none; }
-.tag .sketch { stroke: #3f4a35; }
+/* ── Small fixes ──────────────────────────────── */
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-.kief-mobile-menu { visibility: hidden; }
+.kief-mobile-menu { visibility: hidden; transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.6s; }
 .kief-mobile-menu.open { visibility: visible; }
-.kief-mobile-menu { transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.6s; }
 
-/* ── Scroll effects (values set by ScrollFx.tsx) ── */
-.page-thread { position: fixed; top: 63px; left: 0; right: 0; height: 2px; z-index: 201; pointer-events: none; background: repeating-linear-gradient(90deg, #8fa07c 0 11px, transparent 11px 19px); clip-path: inset(0 calc((1 - var(--p, 0)) * 100%) 0 0); }
-[data-fx="hero"] picture img { scale: calc(1 + var(--p, 0) * 0.14); }
-[data-fx="hero"] .hero-mark { translate: 0 calc(var(--p, 0) * -70px); opacity: calc(1 - var(--p, 0) * 1.5); }
-.stitch-wrap { position: relative; height: 2px; }
-.stitch-wrap .stitch { clip-path: inset(0 calc((1 - var(--p, 1)) * 100%) 0 0); }
-.stitch-wrap::after { content: ""; position: absolute; top: 0; left: calc(var(--p, 1) * 100%); width: 30px; height: 2px; border-radius: 2px; background: #e9e2d2; opacity: calc((1 - var(--p, 1)) * 8); }
-.stitch-wrap { overflow-x: clip; }
-[data-fx="words"] { overflow-x: clip; }
-[data-fx="words"] span { display: block; opacity: clamp(0.14, calc(var(--p, 1) * 2.4 - var(--i) * 1.1), 1); translate: calc((1 - clamp(0, calc(var(--p, 1) * 2.4 - var(--i) * 1.1), 1)) * 28px) 0; }
+/* ── Scroll effects (--p is set by ScrollFx.tsx) ── */
+[data-fx="hero"] picture img { scale: calc(1 + var(--p, 0) * 0.08); }
+[data-fx="hero"] .hero-mark { opacity: calc(1 - var(--p, 0) * 1.5); }
 [data-fx="drift"] { overflow: hidden; }
-[data-fx="drift"] > img { scale: 1.16; translate: 0 calc((var(--p, 0.5) - 0.5) * 13%); }
-@media (min-width: 769px) {
-  [data-fx="strip"] .ps-item { clip-path: inset(calc((1 - clamp(0, calc(var(--p, 1) * 1.9 - var(--i) * 0.22), 1)) * 100%) 0 0 0); }
+[data-fx="drift"] > img { scale: 1.12; translate: 0 calc((var(--p, 0.5) - 0.5) * 9%); }
+
+
+/* Photo fills the screen, then pulls back until the whole of it shows. --s is the full-screen scale */
+.showcase { height: 210vh; }
+.showcase-stage { position: sticky; top: 4rem; height: calc(100vh - 4rem); height: calc(100svh - 4rem); overflow: hidden; display: grid; place-items: center; }
+.showcase-photo { background: #1b1916; --out: clamp(0, calc((var(--p, 1) - 0.08) * 1.35), 1); position: relative; aspect-ratio: var(--r); width: min(100vw, calc((100vh - 4rem) * var(--r))); width: min(100%, calc((100svh - 4rem) * var(--r))); scale: calc(var(--s, 1) - (var(--s, 1) - 1) * var(--out)); }
+@media (max-width: 768px) {
+  .showcase { height: 150vh; }
+  .showcase-stage { height: 60vh; height: 60svh; top: 20vh; }
+  .showcase-photo { width: min(100%, calc(60svh * var(--r))); }
 }
+
+/* Main button, one style on every page */
+.kief-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0.9rem 2.25rem; background: #5f7051; color: #fff; font-family: var(--sans); font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase; text-align: center; border: 0; cursor: pointer; transition: background .3s; }
+.kief-btn:hover { background: #7b8d6b; }
+.kief-btn:focus-visible, .kief-link:focus-visible { outline: 2px solid #c8b79b; outline-offset: 4px; }
+.join-form { display: flex; flex-wrap: wrap; justify-content: center; max-width: 36rem; margin: 0 auto; }
+.join-form input[type="email"] { flex: 1 1 220px; min-width: 0; min-height: 48px; padding: 0.9rem 1rem; background: transparent; border: 1px solid rgba(240,237,232,0.28); border-radius: 0; font-family: var(--sans); font-size: 1rem; color: var(--fg); outline: none; }
+@media (max-width: 600px) { .join-form { flex-direction: column; gap: 0.75rem; } .join-form input[type="email"] { flex: none; } }
+.join-form input[type="email"]:focus { border-color: #c8b79b; }
+
 .soon-card { position: relative; display: block; overflow: hidden; height: clamp(300px, 38vw, 460px); }
 .soon-card .label { position: absolute; left: 1.75rem; bottom: 1.5rem; }
 @media (prefers-reduced-motion: reduce) {
   .reveal, .animate-blur-in { transition: none; animation: none; opacity: 1; transform: none; }
+  .showcase, .showcase-stage { position: static; height: auto; }
 }

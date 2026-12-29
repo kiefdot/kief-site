@@ -1,9 +1,8 @@
 "use client";
 
-import Image from "next/image";
 import useReveal from "@/components/useReveal";
+import Showcase from "@/components/Showcase";
 import Link from "next/link";
-import { Stitch, Note } from "@/components/Handmade";
 
 export default function WhatIsKief() {
   useReveal();
@@ -14,19 +13,33 @@ export default function WhatIsKief() {
       {/* HERO */}
       <section className="container-clean section-padding">
         <p className="eyebrow reveal">What is Kief</p>
-        <h1 className="font-serif reveal d1" style={{ fontSize: "clamp(2.2rem,5.5vw,4.5rem)", fontWeight: 300, lineHeight: 1.08, letterSpacing: "-0.02em", marginTop: "1.5rem" }}>
+        <h1 className="font-serif reveal d1" style={{ fontSize: "clamp(2.75rem,6vw,5rem)", fontWeight: 300, lineHeight: 1.08, letterSpacing: "-0.02em", marginTop: "1.5rem" }}>
           Transforming the plant into<br /><em>premium, wearable fashion.</em>
         </h1>
-        <p className="text-muted reveal d2" style={{ fontSize: "clamp(0.9rem,1.5vw,1rem)", lineHeight: 1.9, marginTop: "2rem", maxWidth: "32rem" }}>
+        <p className="text-muted reveal d2" style={{ fontSize: "clamp(1rem,1.3vw,1.125rem)", lineHeight: 1.9, marginTop: "2rem", maxWidth: "32rem" }}>
           Small-batch craft rooted in Sri Lankan artisanal production and natural materials.
         </p>
       </section>
 
       {/* FULL IMAGE */}
-      <section data-fx="drift" className="img-zoom reveal" style={{ position: "relative", height: "clamp(260px,50vw,560px)" }}>
-        <Image src="/images/fabric-1.png" alt="Kief fabric" fill sizes="100vw" style={{ objectFit: "cover" }} />
-        <div style={{ position: "absolute", inset: 0, background: "rgba(14,13,11,0.3)" }} />
+      <Showcase src="/images/fabric-1.jpg" alt="Green cloth with a Kief swing tag" ratio={1.5} />
+
+      {/* STORY */}
+      <section className="container-clean section-padding">
+        <div style={{ maxWidth: "44rem" }}>
+          <p className="eyebrow reveal" style={{ marginBottom: "1.5rem" }}>Our story</p>
+          <h2 className="font-serif reveal d1" style={{ fontSize: "clamp(2.1rem,4vw,3.25rem)", fontWeight: 300, lineHeight: 1.15 }}>
+            Some things should<br /><em>still take time.</em>
+          </h2>
+          <div className="text-muted reveal d2" style={{ marginTop: "1.75rem", display: "flex", flexDirection: "column", gap: "1.25rem" }}>
+            <p>Most clothes are made to be fast. A weaver at a handloom cannot be. The cloth grows a little with every pass of the thread, and it carries the rhythm of whoever made it.</p>
+            <p>We started Kief to give that work a place in what people wear now. Handwoven cloth, simple shapes, and tailors who finish each shirt themselves.</p>
+            <p>Every piece we make is one more reason for the craft to continue.</p>
+          </div>
+        </div>
       </section>
+
+      <hr className="rule" />
 
       {/* PRINCIPLES */}
       <section className="container-clean section-padding">
@@ -37,10 +50,10 @@ export default function WhatIsKief() {
           { num: "03", title: "Cultural Reinterpretation", desc: "Elevating cannabis into a design language — beyond function." },
         ].map((item, i) => (
           <div key={i} className={`reveal d${i + 1}`} style={{ display: "grid", gridTemplateColumns: "4rem 1fr", gap: "1.5rem", padding: "clamp(1.75rem,4vw,3rem) 0", borderTop: "1px solid rgba(240,237,232,0.05)", alignItems: "start" }}>
-            <p className="font-serif" style={{ fontSize: "clamp(1.6rem,3vw,2.5rem)", fontWeight: 300, color: "var(--accent)", lineHeight: 1 }}>{item.num}</p>
+            <p className="font-serif" style={{ fontSize: "clamp(1.6rem,2.6vw,2.1rem)", fontWeight: 300, color: "var(--accent)", lineHeight: 1 }}>{item.num}</p>
             <div style={{ display: "flex", flexDirection: "column", gap: "0.75rem" }}>
-              <h2 className="font-serif" style={{ fontSize: "clamp(1.3rem,3vw,2rem)", fontWeight: 300 }}>{item.title}</h2>
-              <p className="text-muted" style={{ fontSize: "clamp(0.85rem,1.1vw,0.95rem)", lineHeight: 1.85 }}>{item.desc}</p>
+              <h2 className="font-serif" style={{ fontSize: "clamp(1.6rem,2.6vw,2.1rem)", fontWeight: 300 }}>{item.title}</h2>
+              <p className="text-muted" style={{ fontSize: "clamp(1rem,1.3vw,1.125rem)", lineHeight: 1.85 }}>{item.desc}</p>
             </div>
           </div>
         ))}
@@ -48,11 +61,8 @@ export default function WhatIsKief() {
 
       <hr className="rule" />
 
-      <Stitch />
-
       <section className="container-clean section-padding" style={{ textAlign: "center" }}>
-        <Note>no restocks. no repeats.</Note>
-        <Link href="/store" className="kief-link" style={{ marginTop: "2rem" }}>See Cycle One <span className="arrow">→</span></Link>
+        <Link href="/process" className="kief-btn">See how it is made</Link>
       </section>
     </div>
   );

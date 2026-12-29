@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
-import { Caveat, Cormorant_Garamond, DM_Sans } from "next/font/google";
+import { Cormorant_Garamond, DM_Sans } from "next/font/google";
 import "./globals.css";
 import Navigation from "@/components/Navigation";
 import ScrollFx from "@/components/ScrollFx";
 import Footer from "@/components/Footer";
+import { pageMeta } from "@/lib/seo";
 
 const serif = Cormorant_Garamond({
   subsets: ["latin"],
@@ -20,15 +21,15 @@ const sans = DM_Sans({
   display: "swap",
 });
 
-const hand = Caveat({ subsets: ["latin"], weight: ["400"], variable: "--font-hand", display: "swap" });
-
 // ✅ FULL SEO + PREVIEW + GOOGLE VERIFICATION
 export const metadata: Metadata = {
   metadataBase: new URL("https://kiefdot.com"),
 
-  title: "Kief. - Hemp wear - Sri Lanka",
-  description:
-    "Kief crafts premium sustainable fashion from hemp and linen. Rooted in Sri Lanka. Small-batch, conscious production.",
+  ...pageMeta(
+    "/",
+    "Kief. | Handmade hemp and linen clothing from Sri Lanka",
+    "Handwoven cloth, made into shirts by hand in Sri Lanka. Kief creates hemp and linen clothing in small runs. Cycle One is coming soon."
+  ),
 
   // ✅ GOOGLE SEARCH CONSOLE VERIFICATION
   verification: {
@@ -40,23 +41,24 @@ export const metadata: Metadata = {
     icon: "/favicon.ico",
   },
 
-  // ✅ SOCIAL PREVIEW (WhatsApp, Facebook, etc.)
-  openGraph: {
-    title: "Kief — From the Leaf, For the Life.",
-    description:
-      "Premium hemp & linen garments crafted in Sri Lanka. Conscious fashion, small-batch production.",
-    url: "https://kiefdot.com",
-    siteName: "Kief",
-    type: "website",
-  },
+};
 
-  // ✅ TWITTER PREVIEW
-  twitter: {
-    card: "summary_large_image",
-    title: "Kief — From the Leaf, For the Life.",
-    description:
-      "Premium hemp & linen garments crafted in Sri Lanka.",
-  },
+const org = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://kiefdot.com/#brand",
+      name: "Kief",
+      url: "https://kiefdot.com",
+      logo: "https://kiefdot.com/images/logo-v2.png",
+      slogan: "From the Leaf, For the Life.",
+      description: "Handmade hemp and linen clothing from Sri Lanka, made in small runs.",
+      address: { "@type": "PostalAddress", addressCountry: "LK" },
+      sameAs: ["https://instagram.com/kiefdot", "https://tiktok.com/@kiefdot", "https://facebook.com/kiefdot"],
+    },
+    { "@type": "WebSite", name: "Kief", url: "https://kiefdot.com", publisher: { "@id": "https://kiefdot.com/#brand" } },
+  ],
 };
 
 export default function RootLayout({
@@ -65,8 +67,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${serif.variable} ${sans.variable} ${hand.variable}`}>
+    <html lang="en" className={`${serif.variable} ${sans.variable}`}>
       <body>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(org) }} />
         <Navigation />
         <ScrollFx />
         <main className="min-h-screen pt-16">{children}</main>

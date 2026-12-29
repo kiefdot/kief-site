@@ -18,14 +18,16 @@ export default function ScrollFx() {
 
     const target = (el: HTMLElement) => {
       const vh = window.innerHeight;
-      const max = document.documentElement.scrollHeight - vh;
-      if (el.dataset.fx === "page") return max > 0 ? clamp(window.scrollY / max) : 0;
       const r = el.getBoundingClientRect();
       if (el.dataset.fx === "hero") return clamp(-r.top / r.height);
-      if (el.dataset.fx === "drift") return clamp((vh - r.top) / (vh + r.height));
-      // finished at the very bottom, so short pages never stop halfway
-      if (window.scrollY >= max - 2) return 1;
-      return clamp((vh * 0.95 - r.top) / (vh * 0.5));
+      if (el.dataset.fx === "show") {
+        const stage = el.firstElementChild as HTMLElement;
+        const fit = (stage.clientWidth / stage.clientHeight) / Number(el.dataset.ratio);
+        el.style.setProperty("--s", Math.max(fit, 1 / fit).toFixed(4));
+        const top = parseFloat(getComputedStyle(stage).top) || 0;
+        return clamp((top - r.top) / (r.height - stage.clientHeight));
+      }
+      return clamp((vh - r.top) / (vh + r.height)); // drift
     };
 
     const tick = () => {
@@ -52,5 +54,5 @@ export default function ScrollFx() {
     };
   }, [pathname]);
 
-  return <div className="page-thread" data-fx="page" aria-hidden="true" />;
+  return null;
 }

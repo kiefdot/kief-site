@@ -1,8 +1,8 @@
 "use client";
 
-import Image from "next/image";
 import useReveal from "@/components/useReveal";
-import { Note } from "@/components/Handmade";
+import Showcase from "@/components/Showcase";
+import Link from "next/link";
 
 export default function Hemp() {
   useReveal();
@@ -24,7 +24,7 @@ export default function Hemp() {
         <div style={{ position: "relative", display: "flex", flexDirection: "column", gap: "1.5rem" }}>
           <p className="eyebrow reveal" style={{ color: "var(--accent)" }}>Our first material</p>
           <h1 className="font-serif reveal d1" style={{ fontSize: "clamp(4rem,14vw,11rem)", fontWeight: 300, lineHeight: 0.92, letterSpacing: "-0.03em" }}>Hemp</h1>
-          <Note>first release coming soon</Note>
+          <p className="text-muted reveal d2">First release coming soon</p>
         </div>
       </section>
 
@@ -34,12 +34,12 @@ export default function Hemp() {
       <section className="container-clean section-padding">
         <div style={{ maxWidth: "44rem" }}>
           <div className="reveal" style={{ marginBottom: "1.5rem", display: "flex", alignItems: "baseline", gap: "1rem", flexWrap: "wrap" }}>
-            <span className="font-serif" style={{ fontSize: "clamp(1.4rem,3vw,2.2rem)", fontWeight: 300, color: "var(--accent)" }}>The fibre</span>
+            <span className="font-serif" style={{ fontSize: "clamp(1.6rem,2.6vw,2.1rem)", fontWeight: 300, color: "var(--accent)" }}>The fibre</span>
           </div>
-          <h2 className="font-serif reveal d1" style={{ fontSize: "clamp(1.7rem,4vw,3rem)", fontWeight: 300, lineHeight: 1.15, marginBottom: "2rem" }}>
+          <h2 className="font-serif reveal d1" style={{ fontSize: "clamp(2.1rem,4vw,3.25rem)", fontWeight: 300, lineHeight: 1.15, marginBottom: "2rem" }}>
             One of the oldest,<br /><em>most resilient fibres.</em>
           </h2>
-          <p className="text-muted reveal d2" style={{ fontSize: "clamp(0.85rem,1.1vw,0.95rem)", lineHeight: 1.9, marginBottom: "2rem" }}>
+          <p className="text-muted reveal d2" style={{ fontSize: "clamp(1rem,1.3vw,1.125rem)", lineHeight: 1.9, marginBottom: "2rem" }}>
             Hemp requires very little water, restores soil health, and produces a fabric that strengthens with time.
           </p>
           <div className="reveal d3" style={{ display: "flex", flexDirection: "column", borderTop: "1px solid var(--rule)" }}>
@@ -49,8 +49,8 @@ export default function Hemp() {
               { n: "03", label: "Minimally processed" },
             ].map((p) => (
               <div key={p.n} style={{ display: "grid", gridTemplateColumns: "2.5rem 1fr", gap: "1.5rem", padding: "1.25rem 0", borderBottom: "1px solid var(--rule)", alignItems: "center" }}>
-                <span className="font-serif" style={{ fontSize: "0.7rem", letterSpacing: "0.15em", color: "var(--accent)" }}>{p.n}</span>
-                <span style={{ fontSize: "clamp(0.85rem,1.1vw,0.95rem)", letterSpacing: "0.02em" }}>{p.label}</span>
+                <span className="font-serif" style={{ fontSize: "0.95rem", letterSpacing: "0.15em", color: "var(--accent)" }}>{p.n}</span>
+                <span style={{ fontSize: "clamp(1rem,1.3vw,1.125rem)", letterSpacing: "0.02em" }}>{p.label}</span>
               </div>
             ))}
           </div>
@@ -58,9 +58,10 @@ export default function Hemp() {
       </section>
 
       {/* ── WIDE IMAGE ────────────────────────────────────────────────── */}
-      <section data-fx="drift" className="img-zoom reveal" style={{ position: "relative", height: "clamp(260px,50vw,560px)" }}>
-        <Image src="/images/hemp-wide.jpg" alt="Hemp fabric" fill sizes="100vw" style={{ objectFit: "cover" }} />
-        <div style={{ position: "absolute", inset: 0, background: "rgba(14,13,11,0.25)" }} />
+      <Showcase src="/images/hemp-wide.jpg" alt="Raw hemp fibre" ratio={1.5572} />
+
+      <section className="container-clean section-padding" style={{ textAlign: "center" }}>
+        <Link href="/process" className="kief-btn reveal">See how it becomes a shirt</Link>
       </section>
 
     </div>
