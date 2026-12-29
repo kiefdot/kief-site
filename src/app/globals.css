@@ -610,16 +610,6 @@ input[type="range"]::-webkit-slider-thumb {
   .spread-b .spread-main::after { background: linear-gradient(to top, rgba(14,13,11,0.75), transparent 45%); }
 }
 
-/* menu: names on the left, the matching photo on the right */
-@media (min-width: 769px) {
-  .kief-mobile-menu { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr auto; column-gap: clamp(2rem, 5vw, 5rem); }
-  .kief-mobile-menu ul { grid-column: 1; align-self: center; }
-  .kief-mobile-footer { grid-column: 1; }
-  .kief-menu-photo { grid-column: 2; grid-row: 1 / 3; position: relative; overflow: hidden; }
-  .kief-menu-photo img { object-fit: cover; opacity: 0; scale: 1.08; transition: opacity 0.6s, scale 1.2s; }
-  .kief-menu-photo img.on { opacity: 1; scale: 1; }
-}
-@media (max-width: 768px) { .kief-menu-photo { display: none; } }
 
 .announce { text-align: center; padding: 0.7rem 1rem; font-size: 13px; letter-spacing: 0.12em; background: #5f7051; color: #fff; }
 
@@ -660,3 +650,16 @@ input[type="range"]::-webkit-slider-thumb {
 .article .body p:first-child::first-letter { float: left; font: 300 4.5rem/0.85 var(--serif); padding: 0.3rem 0.6rem 0 0; color: #c8b79b; }
 @media (max-width: 768px) { .journal-card, .journal-card:nth-child(n) { grid-column: 1 / -1; } }
 @media (prefers-reduced-motion: reduce) { .kief-popup[open] { animation: none; } }
+
+/* Explore: the menu drops like a curtain, then the names rise into place */
+.kief-mobile-menu { opacity: 1; clip-path: inset(0 0 100% 0); transition: clip-path 0.8s cubic-bezier(0.76, 0, 0.24, 1), visibility 0s 0.8s; }
+.kief-mobile-menu.open { clip-path: inset(0); transition: clip-path 0.9s cubic-bezier(0.76, 0, 0.24, 1), visibility 0s; }
+.kief-mobile-menu li { translate: 0 28px; transition: translate 0.5s ease, opacity 0.3s; transition-delay: 0s; }
+.kief-mobile-menu.open li { transition: translate 1s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.7s; transition-delay: 0.3s; }
+.kief-mobile-menu.open li:nth-child(2) { transition-delay: 0.37s; }
+.kief-mobile-menu.open li:nth-child(3) { transition-delay: 0.44s; }
+.kief-mobile-menu.open li:nth-child(4) { transition-delay: 0.51s; }
+.kief-mobile-menu.open li:nth-child(5) { transition-delay: 0.58s; }
+.kief-mobile-menu.open li:nth-child(6) { transition-delay: 0.65s; }
+.kief-mobile-menu a { padding: clamp(0.5rem, 1.6vh, 1.1rem) 0; }
+@media (prefers-reduced-motion: reduce) { .kief-mobile-menu, .kief-mobile-menu.open, .kief-mobile-menu li, .kief-mobile-menu.open li { transition: none; } }

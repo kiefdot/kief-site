@@ -8,12 +8,12 @@ import { usePathname } from "next/navigation";
 // All nav CSS lives in globals.css — no <style> tag (hydration fix)
 
 const links = [
-  { label: "What is Kief", href: "/what-is-kief", photo: "/images/making/tailor.jpg" },
-  { label: "Hemp",         href: "/hemp", photo: "/images/hemp-wide.jpg" },
-  { label: "Store",        href: "/store", photo: "/images/making/table.jpg" },
-  { label: "Community",    href: "/community", photo: "/images/making/roll.jpg" },
-  { label: "Process",      href: "/process", photo: "/images/processimg-1.jpg" },
-  { label: "Journal",      href: "/journal", photo: "/images/making/flow.jpg" },
+  { label: "What is Kief", href: "/what-is-kief" },
+  { label: "Hemp",         href: "/hemp" },
+  { label: "Store",        href: "/store" },
+  { label: "Community",    href: "/community" },
+  { label: "Process",      href: "/process" },
+  { label: "Journal",      href: "/journal" },
 ];
 
 export default function Navigation() {
@@ -21,7 +21,6 @@ export default function Navigation() {
   const [scrolled, setScrolled] = useState(false);
   const [hidden, setHidden] = useState(false);
   const pathname = usePathname();
-  const [shown, setShown] = useState(links[0].href);
 
   useEffect(() => {
     let last = window.scrollY;
@@ -49,7 +48,7 @@ export default function Navigation() {
   }, [open]);
 
   const item = ({ label, href }: (typeof links)[number]) => (
-    <li key={href} onMouseEnter={() => setShown(href)} onFocus={() => setShown(href)}>
+    <li key={href}>
       <Link href={href} aria-current={pathname === href ? "page" : undefined} onClick={() => setOpen(false)}>
         {label}
       </Link>
@@ -72,19 +71,13 @@ export default function Navigation() {
             aria-expanded={open}
             aria-controls="kief-menu"
           >
-            {open ? "Close" : "Menu"}
+            {open ? "Close" : "Explore"}
           </button>
         </div>
       </nav>
 
       <div id="kief-menu" className={`kief-mobile-menu ${open ? "open" : ""}`} aria-hidden={!open}>
         <ul>{links.map(item)}</ul>
-        {/* photo of whichever name is pointed at; only loaded once the menu is opened */}
-        <div className="kief-menu-photo" aria-hidden="true">
-          {open && links.map((l) => (
-            <Image key={l.href} src={l.photo} alt="" fill sizes="50vw" loading="eager" className={shown === l.href ? "on" : ""} />
-          ))}
-        </div>
         <p className="kief-mobile-footer">From the Leaf, For the Life.</p>
       </div>
     </>
