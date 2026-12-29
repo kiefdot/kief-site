@@ -1,7 +1,7 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
+import Photo from "@/components/Photo";
 import useReveal from "@/components/useReveal";
 
 const steps = [
@@ -20,7 +20,7 @@ export default function Process() {
       <section className="spread spread-c">
         <p className="eyebrow">Process</p>
         <h1 className="spread-title reveal">From source <em>to form.</em></h1>
-        <figure className="spread-main"><Image className="whole" src="/images/processimg-1.jpg" alt="Weaver working at a wooden loom" width={2560} height={1707} sizes="100vw" priority /></figure>
+        <figure className="spread-main"><Photo effect="settle" src="/images/processimg-1.jpg" alt="Weaver working at a wooden loom" width={2560} height={1707} sizes="100vw" priority /></figure>
       </section>
 
       {/* ── STEPS ─────────────────────────────────────────────────────── */}
@@ -46,16 +46,12 @@ export default function Process() {
         ))}
       </section>
 
-      <section className="container-clean" style={{ paddingBottom: "clamp(4rem,8vw,7rem)" }}>
-        <Image className="whole reveal" src="/images/making/folds.jpg" alt="Folds of cut hemp cloth on the sewing table" width={2400} height={2037} sizes="(max-width:768px) 100vw, 46rem" style={{ maxWidth: "46rem", marginLeft: "auto" }} />
-      </section>
-
-
-      {/* ── CTA TO STORE ──────────────────────────────────────────────── */}
-      <section className="container-clean section-padding" style={{ textAlign: "center" }}>
-        <div className="reveal d3">
-          <Link href="/store" className="kief-btn">See Cycle One</Link>
+      <section className="container-clean process-end">
+        <div className="process-pair">
+          <Photo effect="settle" src="/images/process2.png" alt="Harvested hemp fibre carried by hand" width={515} height={898} sizes="(max-width:768px) 45vw, 20rem" />
+          <Photo effect="settle" src="/images/process4.png" alt="Scissors, thread and cloth in a woven basket" width={545} height={898} sizes="(max-width:768px) 45vw, 21rem" />
         </div>
+        <Link href="/store" className="kief-btn reveal">See Cycle One</Link>
       </section>
 
     </div>

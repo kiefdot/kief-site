@@ -663,3 +663,13 @@ input[type="range"]::-webkit-slider-thumb {
 .kief-mobile-menu.open li:nth-child(6) { transition-delay: 0.65s; }
 .kief-mobile-menu a { padding: clamp(0.5rem, 1.6vh, 1.1rem) 0; }
 @media (prefers-reduced-motion: reduce) { .kief-mobile-menu, .kief-mobile-menu.open, .kief-mobile-menu li, .kief-mobile-menu.open li { transition: none; } }
+
+/* Photo effects (Photo.tsx) */
+.fx { overflow: hidden; }
+.fx-settle img { scale: 1.18; transition: scale 2.4s cubic-bezier(0.16, 1, 0.3, 1); }
+.fx-settle.in img { scale: 1; }
+.fx-focus img { filter: blur(16px) brightness(0.55); scale: 1.06; transition: filter 1.8s ease, scale 1.8s ease; }
+.fx-focus.in img { filter: none; scale: 1; }
+@media (prefers-reduced-motion: reduce) { .fx img { transition: none; scale: 1; filter: none; } }
+.process-end { display: flex; flex-direction: column; align-items: center; gap: clamp(2.5rem, 5vw, 4rem); padding-bottom: clamp(4rem, 8vw, 7rem); }
+.process-pair { display: grid; grid-template-columns: 515fr 545fr; gap: clamp(0.75rem, 2vw, 1.5rem); align-items: start; width: 100%; max-width: 42rem; }

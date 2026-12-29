@@ -1,7 +1,7 @@
 "use client";
 
 import useReveal from "@/components/useReveal";
-import Showcase from "@/components/Showcase";
+import Photo from "@/components/Photo";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -23,11 +23,11 @@ export default function WhatIsKief() {
       </section>
 
       {/* FULL IMAGE */}
-      <Showcase src="/images/fabric-1.jpg" alt="Green cloth with a Kief swing tag" ratio={1.5} />
+      <div className="container-clean"><Photo effect="settle" src="/images/fabric-1.jpg" alt="Green cloth with a Kief swing tag" width={2560} height={1707} sizes="(max-width:768px) 100vw, 80vw" /></div>
 
       {/* STORY */}
       <section className="spread spread-b">
-        <figure className="spread-main"><Image className="whole" src="/images/making/tailor.jpg" alt="Kief tailor working at the sewing machine" width={2400} height={2145} sizes="(max-width:768px) 90vw, 60vw" /></figure>
+        <figure className="spread-main"><Photo effect="focus" src="/images/making/tailor.jpg" alt="Kief tailor working at the sewing machine" width={2400} height={2145} sizes="(max-width:768px) 90vw, 60vw" /></figure>
         <h2 className="spread-title reveal">Some things<br />should <em>still<br />take time.</em></h2>
         <div className="spread-text reveal">
           <p className="eyebrow">Our story</p>
