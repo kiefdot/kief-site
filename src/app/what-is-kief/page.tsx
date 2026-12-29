@@ -23,7 +23,7 @@ export default function WhatIsKief() {
       </section>
 
       {/* FULL IMAGE */}
-      <section className="img-zoom reveal" style={{ position: "relative", height: "clamp(260px,50vw,560px)" }}>
+      <section data-fx="drift" className="img-zoom reveal" style={{ position: "relative", height: "clamp(260px,50vw,560px)" }}>
         <Image src="/images/fabric-1.png" alt="Kief fabric" fill sizes="100vw" style={{ objectFit: "cover" }} />
         <div style={{ position: "absolute", inset: 0, background: "rgba(14,13,11,0.3)" }} />
       </section>

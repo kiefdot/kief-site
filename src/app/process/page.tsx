@@ -59,7 +59,7 @@ export default function Process() {
         reliably regardless of the original image dimensions.
         File must be at: /public/images/processimg-1.png
       */}
-      <section className="reveal" style={{ position: "relative", height: "clamp(280px,50vw,560px)", overflow: "hidden" }}>
+      <section data-fx="drift" className="reveal" style={{ position: "relative", height: "clamp(280px,50vw,560px)", overflow: "hidden" }}>
         <Image
           src="/images/processimg-1.jpg"
           alt="Kief hemp production"

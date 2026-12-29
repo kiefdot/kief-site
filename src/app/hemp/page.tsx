@@ -58,7 +58,7 @@ export default function Hemp() {
       </section>
 
       {/* ── WIDE IMAGE ────────────────────────────────────────────────── */}
-      <section className="img-zoom reveal" style={{ position: "relative", height: "clamp(260px,50vw,560px)" }}>
+      <section data-fx="drift" className="img-zoom reveal" style={{ position: "relative", height: "clamp(260px,50vw,560px)" }}>
         <Image src="/images/hemp-wide.jpg" alt="Hemp fabric" fill sizes="100vw" style={{ objectFit: "cover" }} />
         <div style={{ position: "absolute", inset: 0, background: "rgba(14,13,11,0.25)" }} />
       </section>

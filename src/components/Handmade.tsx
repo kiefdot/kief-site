@@ -1,5 +1,5 @@
 export function Stitch() {
-  return <div className="stitch" aria-hidden="true" />;
+  return <div className="stitch-wrap" data-fx="sew" aria-hidden="true"><div className="stitch" /></div>;
 }
 
 export function Note({ children }: { children: React.ReactNode }) {

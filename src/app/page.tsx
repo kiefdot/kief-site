@@ -1,6 +1,5 @@
 "use client";
 
-import { useState, useRef } from "react";
 import Image, { getImageProps } from "next/image";
 import { Stitch, Note } from "@/components/Handmade";
 import Link from "next/link";
@@ -25,10 +24,6 @@ export default function Home() {
   const { props: { srcSet: mobileSet } } = getImageProps({ src: "/images/mainpic-mobile.png", alt: "", width: 1400, height: 2100, sizes: "100vw" });
   const mobileHero = { srcSet: mobileSet };
 
-  // Touch handling for process strip
-  const stripRef = useRef<HTMLDivElement>(null);
-  const touchStartX = useRef(0);
-
   return (
     <div style={{ display: "flex", flexDirection: "column" }}>
 
@@ -39,7 +34,7 @@ export default function Home() {
         If you don't have a mobile crop yet, both will show mainpic.png
         and you can swap the src in later without touching any other code.
       */}
-      <section style={{ height: "100svh", position: "relative", overflow: "hidden" }}>
+      <section data-fx="hero" style={{ height: "100svh", position: "relative", overflow: "hidden" }}>
         <picture>
           <source media="(max-width: 768px)" srcSet={mobileHero.srcSet} sizes="100vw" />
           <img {...desktopHero} alt="Man wearing a Kief hemp shirt" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }} />
@@ -47,7 +42,7 @@ export default function Home() {
         <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to top, rgba(14,13,11,0.72) 0%, rgba(14,13,11,0.12) 55%, rgba(14,13,11,0.28) 100%)" }} />
 
         {/* logo + tagline */}
-        <div style={{ position: "absolute", bottom: "clamp(2.5rem,6vw,5rem)", left: "clamp(1.5rem,5vw,5rem)" }}>
+        <div className="hero-mark" style={{ position: "absolute", bottom: "clamp(2.5rem,6vw,5rem)", left: "clamp(1.5rem,5vw,5rem)" }}>
           <h1 className="sr-only">Kief: hemp and linen clothing from Sri Lanka</h1>
           <div className="animate-blur-in">
             <Image src="/images/logo-v2.png" alt="Kief" width={220} height={80} priority
@@ -69,8 +64,9 @@ export default function Home() {
       <section className="container-clean section-padding">
         <div style={{ maxWidth: "36rem" }}>
           <p className="eyebrow reveal">Philosophy</p>
-          <p className="font-serif reveal d1" style={{ fontSize: "clamp(2.4rem,5.5vw,4rem)", fontWeight: 300, lineHeight: 1.15, marginTop: "1.5rem" }}>
-            Built slowly.<br />Released briefly.
+          <p className="font-serif" data-fx="words" style={{ fontSize: "clamp(2.4rem,5.5vw,4rem)", fontWeight: 300, lineHeight: 1.15, marginTop: "1.5rem" }}>
+            <span style={{ "--i": 0 } as React.CSSProperties}>Built slowly.</span>
+            <span style={{ "--i": 1 } as React.CSSProperties}>Released briefly.</span>
           </p>
           <p className="text-muted reveal d2" style={{ marginTop: "1.5rem" }}>Hemp and linen shirts, designed and sewn by hand in Sri Lanka.</p>
           <div style={{ marginTop: "2rem" }}><Note>fifteen shirts. each one numbered.</Note></div>
@@ -80,8 +76,8 @@ export default function Home() {
       {/* ── PROCESS IMAGE STRIP ───────────────────────────────────────── */}
       {/* Desktop: 5 images side by side fixed strip                      */}
       {/* Mobile:  horizontal scroll / swipe                              */}
-      <section className="reveal">
-        <style>{`
+      <section>
+        <style dangerouslySetInnerHTML={{ __html: `
           .process-strip {
             display: flex;
             gap: 0;
@@ -133,11 +129,11 @@ export default function Home() {
               scroll-snap-align: start;
             }
           }
-        `}</style>
+        ` }} />
 
-        <div className="process-strip" ref={stripRef}>
+        <div className="process-strip" data-fx="strip">
           {processImages.map((img, i) => (
-            <div key={i} className="ps-item img-zoom">
+            <div key={i} className="ps-item img-zoom" style={{ "--i": i } as React.CSSProperties}>
               <Image
                 src={img.src}
                 alt={img.alt}
@@ -174,7 +170,7 @@ export default function Home() {
       </section>
 
       {/* ── CTA ───────────────────────────────────────────────────────── */}
-      <Link href="/store" className="img-zoom reveal" style={{ position: "relative", height: "clamp(280px,45vw,520px)", display: "block" }}>
+      <Link href="/store" data-fx="drift" className="img-zoom reveal" style={{ position: "relative", height: "clamp(280px,45vw,520px)", display: "block" }}>
         <Image src="/images/collection.png" alt="Cycle One" fill sizes="100vw" quality={90} style={{ objectFit: "cover" }} />
         <div style={{ position: "absolute", inset: 0, background: "rgba(14,13,11,0.55)" }} />
         <div style={{ position: "absolute", inset: 0, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: "1.5rem" }}>
@@ -185,6 +181,26 @@ export default function Home() {
           </span>
         </div>
       </Link>
+
+      {/* ── COMING SOON ───────────────────────────────────────────────── */}
+      <section className="container-clean section-padding">
+        <h2 className="font-serif reveal" style={{ fontSize: "clamp(1.8rem,3.5vw,2.8rem)", fontWeight: 300, marginBottom: "2.5rem" }}>Next on the table.</h2>
+        <div className="grid-2" style={{ gap: "1.5rem" }}>
+          {[
+            { name: "Linen", href: "/linen", src: "/images/linen.png", alt: "Folded linen cloth" },
+            { name: "Accessories", href: "/accessories", src: "/images/hemp.png", alt: "Hemp twine and woven hemp cloth" },
+          ].map((s, i) => (
+            <Link key={s.name} href={s.href} data-fx="drift" className={`soon-card img-zoom reveal d${i + 1}`}>
+              <Image src={s.src} alt={s.alt} fill sizes="(max-width:768px) 100vw, 50vw" style={{ objectFit: "cover" }} />
+              <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to top, rgba(14,13,11,0.85), rgba(14,13,11,0.1) 65%)" }} />
+              <div className="label">
+                <p className="font-serif" style={{ fontSize: "clamp(1.8rem,3vw,2.6rem)", fontWeight: 300, lineHeight: 1.1 }}>{s.name}</p>
+                <p style={{ fontFamily: "var(--font-hand), cursive", fontSize: "1.4rem", color: "#d8c9aa" }}>coming soon</p>
+              </div>
+            </Link>
+          ))}
+        </div>
+      </section>
 
     </div>
   );

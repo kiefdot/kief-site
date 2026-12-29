@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Caveat, Cormorant_Garamond, DM_Sans } from "next/font/google";
 import "./globals.css";
 import Navigation from "@/components/Navigation";
+import ScrollFx from "@/components/ScrollFx";
 import Footer from "@/components/Footer";
 
 const serif = Cormorant_Garamond({
@@ -67,6 +68,7 @@ export default function RootLayout({
     <html lang="en" className={`${serif.variable} ${sans.variable} ${hand.variable}`}>
       <body>
         <Navigation />
+        <ScrollFx />
         <main className="min-h-screen pt-16">{children}</main>
         <Footer />
       </body>
