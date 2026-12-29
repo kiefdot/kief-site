@@ -100,7 +100,7 @@ export default function Navigation() {
       <nav aria-label="Main" className={`kief-nav ${open ? "open" : scrolled ? "solid" : "transparent"} ${hidden && !open ? "tucked" : ""}`}>
         <div className="kief-nav-inner">
           <Link href="/" aria-label="Kief Home" className="kief-nav-logo" onClick={close}>
-            <Image src="/images/logo-v2.png" alt="Kief" width={1500} height={577} sizes="118px" priority />
+            <Image src="/images/logo-k.png" alt="Kief" width={600} height={429} sizes="56px" priority />
           </Link>
           <div className="kief-tabs">{tabs}</div>
           {corner}

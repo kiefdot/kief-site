@@ -476,7 +476,7 @@ input[type="range"]::-webkit-slider-thumb {
 .kief-nav.solid { background: linear-gradient(rgba(14, 13, 11, 0.92) 35%, rgba(14, 13, 11, 0)); }
 .kief-nav.tucked:not(:focus-within) { transform: translateY(-100%); }
 .kief-nav-inner { display: flex; align-items: center; justify-content: space-between; height: 64px; padding: 0 clamp(1.25rem, 3.5vw, 3.5rem); }
-.kief-nav-logo img { display: block; width: clamp(92px, 8vw, 118px); height: auto; }
+.kief-nav-logo img { display: block; height: 36px; width: auto; }
 .kief-menu-btn { min-height: 44px; background: none; border: 0; cursor: pointer; font-family: var(--serif); font-style: italic; font-size: 24px; color: var(--fg); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
 .kief-nav a:focus-visible, .kief-menu-btn:focus-visible, .kief-drop a:focus-visible { outline: 2px solid #c8b79b; outline-offset: 4px; }
 
