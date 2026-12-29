@@ -30,14 +30,17 @@ const NAV = [
   },
 ];
 
+// The woven patch in the big logo follows the pointer or finger.
+function follow(e: React.PointerEvent<HTMLElement>) {
+  const r = e.currentTarget.querySelector(".footer-word")!.getBoundingClientRect();
+  e.currentTarget.style.setProperty("--x", `${e.clientX - r.left}px`);
+  e.currentTarget.style.setProperty("--y", `${e.clientY - r.top}px`);
+}
+
 export default function Footer() {
   if (usePathname().startsWith("/admin")) return null;
   return (
-    <footer className="kief-footer" onPointerMove={(e) => {
-        const r = e.currentTarget.querySelector(".footer-word")!.getBoundingClientRect();
-        e.currentTarget.style.setProperty("--x", `${e.clientX - r.left}px`);
-        e.currentTarget.style.setProperty("--y", `${e.clientY - r.top}px`);
-      }} style={{ borderTop: "1px solid rgba(240,237,232,0.05)" }}>
+    <footer className="kief-footer" onPointerDown={follow} onPointerMove={follow} style={{ borderTop: "1px solid rgba(240,237,232,0.05)" }}>
       <div className="container-clean" style={{ paddingTop: "clamp(4rem,8vw,7rem)", paddingBottom: "clamp(3rem,6vw,5rem)" }}>
 
         {/* ── TOP ROW ─────────────────────────────────────────────────── */}
@@ -145,7 +148,11 @@ export default function Footer() {
         </div>
 
         {/* large wordmark that warms under the pointer */}
-        <div className="footer-word" aria-hidden="true">kief.</div>
+        <div className="footer-word" aria-hidden="true">
+          <div className="footer-weave" />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/images/logo-leaf.png" alt="" loading="lazy" />
+        </div>
 
         <blockquote className="footer-line">
           If you hold a heart today, don&rsquo;t throw it quite far away,<br />
