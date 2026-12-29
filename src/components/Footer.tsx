@@ -147,6 +147,13 @@ export default function Footer() {
         {/* large wordmark that warms under the pointer */}
         <div className="footer-word" aria-hidden="true">kief.</div>
 
+        <blockquote className="footer-line">
+          If you hold a heart today, don&rsquo;t throw it quite far away,<br />
+          what&rsquo;s real is rare,<br />
+          if you&rsquo;re wise enough to care.
+          <cite>Words by Maria</cite>
+        </blockquote>
+
         {/* ── BOTTOM BAR ──────────────────────────────────────────────── */}
         <div style={{ borderTop: "1px solid rgba(240,237,232,0.05)", paddingTop: "1.75rem", display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "1rem" }}>
           <p className="eyebrow">© {new Date().getFullYear()} Kief — Sri Lanka</p>
