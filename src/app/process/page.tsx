@@ -3,7 +3,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import useReveal from "@/components/useReveal";
-import Showcase from "@/components/Showcase";
 
 const steps = [
   { num: "01", title: "Fibre", desc: "Hemp grown in the highlands of Nepal, with minimal intervention." },
@@ -18,15 +17,11 @@ export default function Process() {
   return (
     <div style={{ display: "flex", flexDirection: "column" }}>
 
-      {/* ── HERO ──────────────────────────────────────────────────────── */}
-      <section className="container-clean section-padding">
-        <p className="eyebrow reveal">Process</p>
-        <h1 className="font-serif reveal d1" style={{ fontSize: "clamp(2.75rem,6vw,5rem)", fontWeight: 300, lineHeight: 1.08, letterSpacing: "-0.02em", marginTop: "1.5rem" }}>
-          From Source<br /><em>to Form.</em>
-        </h1>
+      <section className="spread spread-c">
+        <p className="eyebrow">Process</p>
+        <h1 className="spread-title reveal">From source <em>to form.</em></h1>
+        <figure className="spread-main"><Image className="whole" src="/images/processimg-1.jpg" alt="Weaver working at a wooden loom" width={2560} height={1707} sizes="100vw" priority /></figure>
       </section>
-
-      <Showcase src="/images/making/sewing.jpg" alt="Hands guiding a shirt panel under the needle" ratio={2400 / 1848} />
 
       {/* ── STEPS ─────────────────────────────────────────────────────── */}
       <section className="container-clean section-padding">
@@ -55,7 +50,6 @@ export default function Process() {
         <Image className="whole reveal" src="/images/making/folds.jpg" alt="Folds of cut hemp cloth on the sewing table" width={2400} height={2037} sizes="(max-width:768px) 100vw, 46rem" style={{ maxWidth: "46rem", marginLeft: "auto" }} />
       </section>
 
-      <Showcase src="/images/processimg-1.jpg" alt="Weaver working at a wooden loom" ratio={1.5} />
 
       {/* ── CTA TO STORE ──────────────────────────────────────────────── */}
       <section className="container-clean section-padding" style={{ textAlign: "center" }}>

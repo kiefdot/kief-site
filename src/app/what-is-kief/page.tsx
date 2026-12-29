@@ -26,20 +26,14 @@ export default function WhatIsKief() {
       <Showcase src="/images/fabric-1.jpg" alt="Green cloth with a Kief swing tag" ratio={1.5} />
 
       {/* STORY */}
-      <section className="container-clean section-padding">
-        <div className="grid-2" style={{ alignItems: "center" }}>
-          <div>
-          <p className="eyebrow reveal" style={{ marginBottom: "1.5rem" }}>Our story</p>
-          <h2 className="font-serif reveal d1" style={{ fontSize: "clamp(2.1rem,4vw,3.25rem)", fontWeight: 300, lineHeight: 1.15 }}>
-            Some things should<br /><em>still take time.</em>
-          </h2>
-          <div className="text-muted reveal d2" style={{ marginTop: "1.75rem", display: "flex", flexDirection: "column", gap: "1.25rem" }}>
-            <p>Most clothes are made to be fast. A weaver at a handloom cannot be. The cloth grows a little with every pass of the thread, and it carries the rhythm of whoever made it.</p>
-            <p>We started Kief to give that work a place in what people wear now. Handwoven cloth, simple shapes, and tailors who finish each shirt themselves.</p>
-            <p>Every piece we make is one more reason for the craft to continue.</p>
-          </div>
-          </div>
-          <Image className="whole reveal d2" src="/images/making/tailor.jpg" alt="Kief tailor working at the sewing machine" width={2400} height={2145} sizes="(max-width:768px) 100vw, 45vw" />
+      <section className="spread spread-b">
+        <figure className="spread-main"><Image className="whole" src="/images/making/tailor.jpg" alt="Kief tailor working at the sewing machine" width={2400} height={2145} sizes="(max-width:768px) 90vw, 60vw" /></figure>
+        <h2 className="spread-title reveal">Some things<br />should <em>still<br />take time.</em></h2>
+        <div className="spread-text reveal">
+          <p className="eyebrow">Our story</p>
+          <p>Most clothes are made to be fast. A weaver at a handloom cannot be. The cloth grows a little with every pass of the thread, and it carries the rhythm of whoever made it.</p>
+          <p>We started Kief to give that work a place in what people wear now. Handwoven cloth, simple shapes, and tailors who finish each shirt themselves.</p>
+          <p>Every piece we make is one more reason for the craft to continue.</p>
         </div>
       </section>
 

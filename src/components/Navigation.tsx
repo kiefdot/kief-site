@@ -58,13 +58,9 @@ export default function Navigation() {
     <>
       <nav aria-label="Main" className={`kief-nav ${scrolled || open ? "solid" : "transparent"} ${hidden && !open ? "tucked" : ""}`}>
         <div className="kief-nav-inner">
-          <ul className="kief-nav-links left">{links.slice(0, 3).map(item)}</ul>
-
           <Link href="/" aria-label="Kief Home" className="kief-nav-logo" onClick={() => setOpen(false)}>
             <Image src="/images/logo-v2.png" alt="Kief" width={1500} height={577} sizes="96px" priority />
           </Link>
-
-          <ul className="kief-nav-links right">{links.slice(3).map(item)}</ul>
 
           <button
             className="kief-menu-btn"

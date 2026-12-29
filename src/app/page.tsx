@@ -16,7 +16,6 @@ export default function Home() {
     { src: "/images/process1.png", alt: "Hemp plants growing in a field", ratio: 503 / 898, height: 66, lift: 1.1 },
     { src: "/images/process2.png", alt: "Harvested hemp fibre carried by hand", ratio: 515 / 898, height: 54, drop: 7, lift: 1.25 },
     { src: "/images/process3.png", alt: "Threads being worked by hand on a loom", ratio: 541 / 898, height: 66, drop: -2 },
-    { src: "/images/making/table.jpg", alt: "Cut hemp cloth, shears and a Cycle One label", ratio: 2400 / 2100, height: 70 },
     { src: "/images/process4.png", alt: "Scissors, thread and cloth in a woven basket", ratio: 545 / 898, height: 50, drop: -7, lift: 1.2 },
     { src: "/images/making/maker.jpg", alt: "Tailor at a sewing machine beside a roll of Kief labels", ratio: 2400 / 1950, height: 70 },
     { src: "/images/process5.png", alt: "Man wearing a dark Kief shirt in dappled light", ratio: 571 / 898, height: 66, lift: 1.6 },
@@ -79,17 +78,18 @@ export default function Home() {
       <Gallery label="From hemp plant to finished shirt" photos={journey} />
 
       {/* ── STORY ─────────────────────────────────────────────────────── */}
-      <section className="container-clean section-padding">
-        <div style={{ maxWidth: "44rem" }}>
-          <p className="eyebrow reveal" style={{ marginBottom: "1.5rem" }}>Made by hand</p>
-          <h2 className="font-serif reveal d1" style={{ fontSize: "clamp(2.1rem,4vw,3.25rem)", fontWeight: 300, lineHeight: 1.15 }}>
-            Before it is a shirt,<br /><em>it is hours at a loom.</em>
-          </h2>
-          <p className="text-muted reveal d2" style={{ marginTop: "1.75rem" }}>
-            Our cloth is woven by hand, so no two lengths are quite the same. A thread runs thicker here, the weave shifts a little there. We leave those marks in. They are how you know a person was here.
-          </p>
-          <Link href="/what-is-kief" className="kief-link reveal d3" style={{ marginTop: "2.25rem" }}>Read our story <span className="arrow">→</span></Link>
+      <section className="spread spread-a">
+        <h2 className="spread-title reveal">Before it is<br />a shirt, <em>it is<br />hours at a loom.</em></h2>
+        <figure className="spread-main"><Image className="whole" src="/images/making/sewing.jpg" alt="Hands guiding a shirt panel under the needle" width={2400} height={1848} sizes="(max-width:768px) 90vw, 65vw" /></figure>
+        <div className="spread-text reveal">
+          <p className="eyebrow">Made by hand</p>
+          <p>Our cloth is woven by hand, so no two lengths are quite the same. A thread runs thicker here, the weave shifts a little there. We leave those marks in. They are how you know a person was here.</p>
+          <Link href="/what-is-kief" className="kief-link">Read our story <span className="arrow">→</span></Link>
         </div>
+        <figure className="spread-small reveal">
+          <Image className="whole" src="/images/making/table.jpg" alt="Cut hemp cloth, shears and a Cycle One label" width={2400} height={2100} sizes="(max-width:768px) 70vw, 30vw" />
+          <figcaption>Cut, one shirt at a time.</figcaption>
+        </figure>
       </section>
 
       <hr className="rule" />
