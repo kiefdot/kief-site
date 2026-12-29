@@ -13,6 +13,7 @@ const links = [
   { label: "Store",        href: "/store", photo: "/images/making/table.jpg" },
   { label: "Community",    href: "/community", photo: "/images/making/roll.jpg" },
   { label: "Process",      href: "/process", photo: "/images/processimg-1.jpg" },
+  { label: "Journal",      href: "/journal", photo: "/images/making/flow.jpg" },
 ];
 
 export default function Navigation() {
@@ -54,6 +55,8 @@ export default function Navigation() {
       </Link>
     </li>
   );
+
+  if (pathname.startsWith("/admin")) return null;
 
   return (
     <>

@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import Image from "next/image";
+import { usePathname } from "next/navigation";
 
 const NAV = [
   {
@@ -12,6 +13,7 @@ const NAV = [
       { name: "Community",    href: "/community",     external: false },
       { name: "Process",      href: "/process",       external: false },
       { name: "Hemp",         href: "/hemp",          external: false },
+      { name: "Journal",      href: "/journal",       external: false },
     ],
   },
   {
@@ -27,8 +29,13 @@ const NAV = [
 ];
 
 export default function Footer() {
+  if (usePathname().startsWith("/admin")) return null;
   return (
-    <footer style={{ borderTop: "1px solid rgba(240,237,232,0.05)" }}>
+    <footer className="kief-footer" onPointerMove={(e) => {
+        const r = e.currentTarget.querySelector(".footer-word")!.getBoundingClientRect();
+        e.currentTarget.style.setProperty("--x", `${e.clientX - r.left}px`);
+        e.currentTarget.style.setProperty("--y", `${e.clientY - r.top}px`);
+      }} style={{ borderTop: "1px solid rgba(240,237,232,0.05)" }}>
       <div className="container-clean" style={{ paddingTop: "clamp(4rem,8vw,7rem)", paddingBottom: "clamp(3rem,6vw,5rem)" }}>
 
         {/* ── TOP ROW ─────────────────────────────────────────────────── */}
@@ -135,9 +142,13 @@ export default function Footer() {
 
         </div>
 
+        {/* large wordmark that warms under the pointer */}
+        <div className="footer-word" aria-hidden="true">kief.</div>
+
         {/* ── BOTTOM BAR ──────────────────────────────────────────────── */}
         <div style={{ borderTop: "1px solid rgba(240,237,232,0.05)", paddingTop: "1.75rem", display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "1rem" }}>
           <p className="eyebrow">© {new Date().getFullYear()} Kief — Sri Lanka</p>
+          <button className="eyebrow footer-top" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}>Back to top ↑</button>
         </div>
 
       </div>

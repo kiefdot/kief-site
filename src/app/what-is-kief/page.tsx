@@ -32,7 +32,8 @@ export default function WhatIsKief() {
         <div className="spread-text reveal">
           <p className="eyebrow">Our story</p>
           <p>Most clothes are made to be fast. A weaver at a handloom cannot be. The cloth grows a little with every pass of the thread, and it carries the rhythm of whoever made it.</p>
-          <p>We started Kief to give that work a place in what people wear now. Handwoven cloth, simple shapes, and tailors who finish each shirt themselves.</p>
+          <p>Kief is Sri Lanka's first hemp-based fashion label.</p>
+          <p>We started it to give that work a place in what people wear now. Handwoven cloth, simple shapes, and tailors who finish each shirt themselves.</p>
           <p>Every piece we make is one more reason for the craft to continue.</p>
         </div>
       </section>

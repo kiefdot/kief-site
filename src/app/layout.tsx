@@ -4,6 +4,8 @@ import "./globals.css";
 import Navigation from "@/components/Navigation";
 import ScrollFx from "@/components/ScrollFx";
 import Footer from "@/components/Footer";
+import Popup from "@/components/Popup";
+import { getSettings } from "@/lib/content";
 import { pageMeta } from "@/lib/seo";
 
 const serif = Cormorant_Garamond({
@@ -61,19 +63,25 @@ const org = {
   ],
 };
 
-export default function RootLayout({
+export const revalidate = 60;
+
+export default async function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
+  const settings = await getSettings();
   return (
     <html lang="en" className={`${serif.variable} ${sans.variable}`}>
       <body>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(org) }} />
         <Navigation />
         <ScrollFx />
-        <main className="min-h-screen pt-16">{children}</main>
+        <main className="min-h-screen pt-16">
+          {settings.announcement && <p className="announce">{settings.announcement}</p>}
+          {children}</main>
         <Footer />
+        {settings.popupOn && <Popup title={settings.popupTitle} text={settings.popupText} code={settings.popupCode} />}
       </body>
     </html>
   );

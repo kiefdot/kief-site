@@ -1,0 +1,20 @@
+.admin { max-width: 46rem; margin: 0 auto; padding: 2rem 1.25rem 5rem; font-family: var(--sans); }
+.admin.narrow { max-width: 24rem; }
+.admin h1 { font-family: var(--serif); font-weight: 300; font-size: 2rem; }
+.admin header { display: flex; justify-content: space-between; align-items: center; }
+.admin nav { display: flex; flex-wrap: wrap; gap: 1.25rem; margin: 1rem 0 2rem; border-bottom: 1px solid rgba(240,237,232,0.15); }
+.admin nav a { padding: 0.6rem 0; text-transform: capitalize; color: var(--muted); }
+.admin nav a[aria-current="page"] { color: var(--fg); border-bottom: 1px solid #c8b79b; }
+.admin form { display: flex; flex-direction: column; gap: 1rem; margin: 1rem 0; }
+.admin label { display: flex; flex-direction: column; gap: 0.35rem; font-size: 0.85rem; color: #cfc9bd; }
+.admin label.check { flex-direction: row; align-items: center; }
+.admin input:not([type="checkbox"]):not([type="hidden"]), .admin textarea, .admin select { width: 100%; padding: 0.7rem; background: #17150f; border: 1px solid rgba(240,237,232,0.22); color: var(--fg); font: 300 1rem var(--sans); }
+.admin button { align-self: flex-start; padding: 0.7rem 1.6rem; background: #5f7051; color: #fff; border: 0; cursor: pointer; }
+.admin button.danger { background: #7a3b32; }
+.admin details { border-bottom: 1px solid rgba(240,237,232,0.12); padding: 0.9rem 0; }
+.admin summary { cursor: pointer; }
+.admin .ok { color: #9fb38b; }
+.admin .drop { border: 1px dashed rgba(240,237,232,0.3); padding: 1.5rem; }
+.admin .pics { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr)); gap: 1rem; padding: 0; }
+.admin .pics img { width: 100%; aspect-ratio: 1; object-fit: cover; }
+.admin td { padding: 0.4rem 1.5rem 0.4rem 0; }

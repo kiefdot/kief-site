@@ -1,9 +1,5 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-    eslint: {
-        ignoreDuringBuilds: true,
-    },
-
     async headers() {
         return [
             {
@@ -18,6 +14,10 @@ const nextConfig = {
                         value: "*",
                     },
                 ],
+            },
+            {
+                source: "/admin",
+                headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }, { key: "X-Frame-Options", value: "DENY" }],
             },
         ];
     },
