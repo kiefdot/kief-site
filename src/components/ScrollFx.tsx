@@ -20,10 +20,8 @@ export default function ScrollFx() {
       const vh = window.innerHeight;
       const r = el.getBoundingClientRect();
       if (el.dataset.fx === "hero") return clamp(-r.top / r.height);
-      if (el.dataset.fx === "show") {
+      if (el.dataset.fx === "pin") {
         const stage = el.firstElementChild as HTMLElement;
-        const fit = (stage.clientWidth / stage.clientHeight) / Number(el.dataset.ratio);
-        el.style.setProperty("--s", Math.max(fit, 1 / fit).toFixed(4));
         const top = parseFloat(getComputedStyle(stage).top) || 0;
         return clamp((top - r.top) / (r.height - stage.clientHeight));
       }

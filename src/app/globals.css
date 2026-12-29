@@ -692,13 +692,21 @@ input[type="range"]::-webkit-slider-thumb {
 
 
 /* Photo fills the screen, then pulls back until the whole of it shows. --s is the full-screen scale */
-.showcase { height: 210vh; }
-.showcase-stage { position: sticky; top: 4rem; height: calc(100vh - 4rem); height: calc(100svh - 4rem); overflow: hidden; display: grid; place-items: center; }
-.showcase-photo { background: #1b1916; --out: clamp(0, calc((var(--p, 1) - 0.08) * 1.35), 1); position: relative; aspect-ratio: var(--r); width: min(100vw, calc((100vh - 4rem) * var(--r))); width: min(100%, calc((100svh - 4rem) * var(--r))); scale: calc(var(--s, 1) - (var(--s, 1) - 1) * var(--out)); }
+.showcase { height: 220vh; }
+.gallery { height: 420vh; }
+.showcase-stage, .gallery-stage { position: sticky; top: 4rem; height: calc(100vh - 4rem); height: calc(100svh - 4rem); overflow: hidden; }
+.showcase-stage { display: grid; place-items: center; }
+.showcase-photo { --o: clamp(0, calc(1 - var(--p, 1) * 1.5), 1); position: relative; overflow: hidden; aspect-ratio: var(--r); width: min(100%, calc((100svh - 4rem) * var(--r))); clip-path: inset(calc(var(--o) * 18%) calc(var(--o) * 28%)); }
+.showcase-photo img { scale: calc(1 + var(--o) * 0.12); }
+.gallery-stage { container-type: inline-size; }
+.gallery-row { position: absolute; top: 0; left: 0; height: 100%; width: max-content; display: flex; align-items: center; gap: clamp(1.75rem, 6vw, 6rem); padding: 0 clamp(1.5rem, 7vw, 7rem); translate: calc(var(--p, 0) * (100cqw - 100%)) 0; }
+.gallery-photo { position: relative; flex: none; aspect-ratio: var(--r); height: min(calc(var(--h) * 1svh), calc(84cqw / var(--r))); top: calc(var(--d) * 1svh); }
+.whole { display: block; width: 100%; height: auto; }
 @media (max-width: 768px) {
-  .showcase { height: 150vh; }
-  .showcase-stage { height: 60vh; height: 60svh; top: 20vh; }
+  .showcase { height: 160vh; }
+  .showcase-stage { height: 60svh; top: 20vh; }
   .showcase-photo { width: min(100%, calc(60svh * var(--r))); }
+  .gallery { height: 340vh; }
 }
 
 /* Main button, one style on every page */
@@ -710,9 +718,12 @@ input[type="range"]::-webkit-slider-thumb {
 @media (max-width: 600px) { .join-form { flex-direction: column; gap: 0.75rem; } .join-form input[type="email"] { flex: none; } }
 .join-form input[type="email"]:focus { border-color: #c8b79b; }
 
+@supports not (height: 1svh) { .showcase-photo { width: 100%; } }
 .soon-card { position: relative; display: block; overflow: hidden; height: clamp(300px, 38vw, 460px); }
 .soon-card .label { position: absolute; left: 1.75rem; bottom: 1.5rem; }
 @media (prefers-reduced-motion: reduce) {
   .reveal, .animate-blur-in { transition: none; animation: none; opacity: 1; transform: none; }
-  .showcase, .showcase-stage { position: static; height: auto; }
+  .showcase, .showcase-stage, .gallery { position: static; height: auto; }
+  .gallery-stage { position: static; height: 80svh; }
+  .gallery-row { position: static; width: auto; overflow-x: auto; }
 }

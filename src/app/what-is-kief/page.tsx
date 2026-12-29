@@ -2,6 +2,7 @@
 
 import useReveal from "@/components/useReveal";
 import Showcase from "@/components/Showcase";
+import Image from "next/image";
 import Link from "next/link";
 
 export default function WhatIsKief() {
@@ -26,7 +27,8 @@ export default function WhatIsKief() {
 
       {/* STORY */}
       <section className="container-clean section-padding">
-        <div style={{ maxWidth: "44rem" }}>
+        <div className="grid-2" style={{ alignItems: "center" }}>
+          <div>
           <p className="eyebrow reveal" style={{ marginBottom: "1.5rem" }}>Our story</p>
           <h2 className="font-serif reveal d1" style={{ fontSize: "clamp(2.1rem,4vw,3.25rem)", fontWeight: 300, lineHeight: 1.15 }}>
             Some things should<br /><em>still take time.</em>
@@ -36,6 +38,8 @@ export default function WhatIsKief() {
             <p>We started Kief to give that work a place in what people wear now. Handwoven cloth, simple shapes, and tailors who finish each shirt themselves.</p>
             <p>Every piece we make is one more reason for the craft to continue.</p>
           </div>
+          </div>
+          <Image className="whole reveal d2" src="/images/making/tailor.jpg" alt="Kief tailor working at the sewing machine" width={2400} height={2145} sizes="(max-width:768px) 100vw, 45vw" />
         </div>
       </section>
 

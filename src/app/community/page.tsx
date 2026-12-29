@@ -1,6 +1,7 @@
 "use client";
 
 import useReveal from "@/components/useReveal";
+import Showcase from "@/components/Showcase";
 import JoinForm from "@/components/JoinForm";
 
 export default function Community() {
@@ -18,7 +19,7 @@ export default function Community() {
         </p>
       </section>
 
-      <hr className="rule" />
+      <Showcase src="/images/making/roll.jpg" alt="Roll of woven Kief labels beside hemp cloth" ratio={2400 / 1470} />
 
       <section id="join" className="container-clean section-padding" style={{ textAlign: "center", scrollMarginTop: "4rem" }}>
         <div style={{ maxWidth: "36rem", margin: "0 auto" }}>

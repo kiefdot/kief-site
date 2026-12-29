@@ -3,6 +3,7 @@
 import Image, { getImageProps } from "next/image";
 import Link from "next/link";
 import useReveal from "@/components/useReveal";
+import Gallery, { type GalleryPhoto } from "@/components/Gallery";
 
 export default function Home() {
   useReveal();
@@ -10,13 +11,15 @@ export default function Home() {
   // ── Hero: single full-screen image (mainpic only) ─────────────────
   // The "slideshow" dots from before were the problem — removed.
 
-  // ── Process strip: 5 images, swipeable on mobile ─────────────────
-  const processImages: { src: string; alt: string; lift?: number }[] = [
-    { src: "/images/process1.png", alt: "Hemp plants growing in a field", lift: 1.4 },
-    { src: "/images/process2.png", alt: "Harvested hemp fibre carried by hand", lift: 1.25 },
-    { src: "/images/process3.png", alt: "Threads being worked by hand on a loom" },
-    { src: "/images/process4.png", alt: "Scissors, thread and cloth in a woven basket", lift: 1.2 },
-    { src: "/images/process5.png", alt: "Man wearing a dark Kief shirt in dappled light", lift: 1.6 },
+  // ── From plant to shirt, shown in the sideways gallery ───────────
+  const journey: GalleryPhoto[] = [
+    { src: "/images/process1.png", alt: "Hemp plants growing in a field", ratio: 503 / 898, height: 66, lift: 1.1 },
+    { src: "/images/process2.png", alt: "Harvested hemp fibre carried by hand", ratio: 515 / 898, height: 54, drop: 7, lift: 1.25 },
+    { src: "/images/process3.png", alt: "Threads being worked by hand on a loom", ratio: 541 / 898, height: 66, drop: -2 },
+    { src: "/images/making/table.jpg", alt: "Cut hemp cloth, shears and a Cycle One label", ratio: 2400 / 2100, height: 70 },
+    { src: "/images/process4.png", alt: "Scissors, thread and cloth in a woven basket", ratio: 545 / 898, height: 50, drop: -7, lift: 1.2 },
+    { src: "/images/making/maker.jpg", alt: "Tailor at a sewing machine beside a roll of Kief labels", ratio: 2400 / 1950, height: 70 },
+    { src: "/images/process5.png", alt: "Man wearing a dark Kief shirt in dappled light", ratio: 571 / 898, height: 66, lift: 1.6 },
   ];
 
   const { props: desktopHero } = getImageProps({ src: "/images/mainpic.png", alt: "", width: 1920, height: 1080, sizes: "100vw", priority: true });
@@ -72,85 +75,8 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ── PROCESS IMAGE STRIP ───────────────────────────────────────── */}
-      {/* Desktop: 5 images side by side fixed strip                      */}
-      {/* Mobile:  horizontal scroll / swipe                              */}
-      <section>
-        <style dangerouslySetInnerHTML={{ __html: `
-          .process-strip {
-            display: flex;
-            gap: 0;
-            overflow: hidden;
-          }
-          .process-strip .ps-item {
-            position: relative;
-            flex: 1;
-            min-width: 0;
-            height: clamp(260px, 40vw, 520px);
-            overflow: hidden;
-            cursor: pointer;
-          }
-          .process-strip .ps-item img {
-            transition: transform 1.1s cubic-bezier(0.16,1,0.3,1) !important;
-          }
-          .process-strip .ps-item:hover img {
-            transform: scale(1.06) !important;
-          }
-          /* label overlay */
-          .process-strip .ps-label {
-            position: absolute;
-            bottom: 1.25rem;
-            left: 1.25rem;
-            font-family: var(--font-sans, 'DM Sans', sans-serif);
-            font-size: 12px;
-            letter-spacing: 0.35em;
-            text-transform: uppercase;
-            color: rgba(240,237,232,0.5);
-            opacity: 0;
-            transition: opacity 0.3s;
-          }
-          .process-strip .ps-item:hover .ps-label { opacity: 1; }
-
-          /* ── MOBILE: horizontal scroll strip ── */
-          @media (max-width: 768px) {
-            .process-strip {
-              overflow-x: auto;
-              scroll-snap-type: x mandatory;
-              -webkit-overflow-scrolling: touch;
-              scrollbar-width: none;
-              gap: 2px;
-            }
-            .process-strip::-webkit-scrollbar { display: none; }
-            .process-strip .ps-item {
-              flex: 0 0 80vw;
-              min-width: 80vw;
-              height: 60vw;
-              scroll-snap-align: start;
-            }
-          }
-        ` }} />
-
-        <div className="process-strip">
-          {processImages.map((img, i) => (
-            <div key={i} className="ps-item img-zoom">
-              <Image
-                src={img.src}
-                alt={img.alt}
-                fill
-                sizes="(max-width:768px) 80vw, 20vw"
-                style={{ objectFit: "cover", filter: img.lift ? `brightness(${img.lift})` : undefined }}
-              />
-              <span className="ps-label">0{i + 1}</span>
-            </div>
-          ))}
-        </div>
-
-        {/* mobile scroll hint */}
-        <p style={{ textAlign: "center", fontFamily: "var(--font-sans,'DM Sans',sans-serif)", fontSize: "12px", letterSpacing: "0.18em", textTransform: "uppercase", color: "rgba(240,237,232,0.6)", padding: "0.75rem 0" }}
-          className="mobile-only">
-          Swipe to explore
-        </p>
-      </section>
+      {/* ── FROM PLANT TO SHIRT ───────────────────────────────────────── */}
+      <Gallery label="From hemp plant to finished shirt" photos={journey} />
 
       {/* ── STORY ─────────────────────────────────────────────────────── */}
       <section className="container-clean section-padding">
@@ -169,12 +95,14 @@ export default function Home() {
       <hr className="rule" />
 
       <section className="container-clean section-padding">
-        <div className="grid-2">
+        <div className="grid-2" style={{ alignItems: "end" }}>
           <div>
+            <Image className="whole reveal" src="/images/making/flow.jpg" alt="Hemp cloth passing under the needle" width={2400} height={2057} sizes="(max-width:768px) 100vw, 45vw" style={{ marginBottom: "2rem" }} />
             <h2 className="font-serif reveal" style={{ fontSize: "clamp(2.1rem,4vw,3.25rem)", fontWeight: 300, marginBottom: "1.5rem" }}>Made in small runs.</h2>
             <Link href="/process" className="kief-link reveal">How it is made <span className="arrow">→</span></Link>
           </div>
           <div>
+            <Image className="whole reveal" src="/images/making/cloth.jpg" alt="Hemp cloth, shears and a roll of Kief labels" width={2400} height={1680} sizes="(max-width:768px) 100vw, 45vw" style={{ marginBottom: "2rem" }} />
             <h2 className="font-serif reveal" style={{ fontSize: "clamp(2.1rem,4vw,3.25rem)", fontWeight: 300, marginBottom: "1.5rem" }}>30% goes back.</h2>
             <Link href="/community" className="kief-link reveal">Where it goes <span className="arrow">→</span></Link>
           </div>

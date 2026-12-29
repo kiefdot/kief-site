@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import useReveal from "@/components/useReveal";
 import Showcase from "@/components/Showcase";
@@ -25,7 +26,7 @@ export default function Process() {
         </h1>
       </section>
 
-      <hr className="rule" />
+      <Showcase src="/images/making/sewing.jpg" alt="Hands guiding a shirt panel under the needle" ratio={2400 / 1848} />
 
       {/* ── STEPS ─────────────────────────────────────────────────────── */}
       <section className="container-clean section-padding">
@@ -50,7 +51,10 @@ export default function Process() {
         ))}
       </section>
 
-      {/* ── FULL IMAGE — processimg-1.png ─────────────────────────────── */}
+      <section className="container-clean" style={{ paddingBottom: "clamp(4rem,8vw,7rem)" }}>
+        <Image className="whole reveal" src="/images/making/folds.jpg" alt="Folds of cut hemp cloth on the sewing table" width={2400} height={2037} sizes="(max-width:768px) 100vw, 46rem" style={{ maxWidth: "46rem", marginLeft: "auto" }} />
+      </section>
+
       <Showcase src="/images/processimg-1.jpg" alt="Weaver working at a wooden loom" ratio={1.5} />
 
       {/* ── CTA TO STORE ──────────────────────────────────────────────── */}
