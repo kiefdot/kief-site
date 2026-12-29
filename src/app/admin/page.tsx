@@ -32,6 +32,7 @@ function ProductForm({ p, pics }: { p?: Product; pics: string[] }) {
         <Field label="Pieces sold, for example 0/5" name="count" value={p?.count} />
         <Picture name="image" value={p?.image || ""} all={pics} />
         <label className="check"><input type="checkbox" name="visible" defaultChecked={p?.visible ?? true} /> Show in the store</label>
+        <label className="check"><input type="checkbox" name="ready" defaultChecked={p?.ready} /> Ready to ship</label>
         <button>Save</button>
       </form>
       {p && <form action={deleteProduct}><input type="hidden" name="id" value={p.id} /><label className="check"><input type="checkbox" required /> Yes, delete</label><button className="danger">Delete</button></form>}

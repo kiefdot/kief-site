@@ -4,6 +4,7 @@ import Image, { getImageProps } from "next/image";
 import Link from "next/link";
 import useReveal from "@/components/useReveal";
 import Photo from "@/components/Photo";
+import JoinForm from "@/components/JoinForm";
 import Gallery, { type GalleryPhoto } from "@/components/Gallery";
 
 export default function Home() {
@@ -119,6 +120,20 @@ export default function Home() {
           </span>
         </div>
       </Link>
+
+      <section className="container-clean section-padding home-note">
+        <p className="eyebrow reveal">Behind the collection</p>
+        <h2 className="reveal d1">Slow cloth, <em>steady hands.</em></h2>
+        <p className="text-muted reveal d2">A loom sets its own pace. Our tailors keep to it, finishing a few shirts at a time.</p>
+        <Link href="/our-makers" className="kief-link reveal">Meet our makers <span className="arrow">→</span></Link>
+      </section>
+
+      <section className="container-clean section-padding home-note">
+        <p className="eyebrow reveal">Letters from the loom</p>
+        <h2 className="reveal d1">Be first <em>to know.</em></h2>
+        <p className="text-muted reveal d2">New releases, what is being woven, and where the 30% went. Ask us to remove you at any time.</p>
+        <div className="reveal d3"><JoinForm source="Home page" /></div>
+      </section>
 
       {/* ── COMING SOON ───────────────────────────────────────────────── */}
       <section className="container-clean section-padding">

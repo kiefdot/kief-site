@@ -2,7 +2,7 @@ import "server-only";
 import { readJSON } from "./store";
 import { seedPosts } from "./posts";
 
-export type Product = { id: string; name: string; description: string; price: string; sizes: string; count: string; image: string; visible: boolean };
+export type Product = { id: string; name: string; description: string; price: string; sizes: string; count: string; image: string; visible: boolean; ready?: boolean };
 export type Post = { slug: string; title: string; category: string; excerpt: string; body: string; cover: string; photoNeeded: string; published: boolean };
 export type Settings = { announcement: string; popupOn: boolean; popupTitle: string; popupText: string; popupCode: string; storeNote: string };
 

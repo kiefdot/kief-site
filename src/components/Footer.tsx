@@ -8,12 +8,14 @@ const NAV = [
   {
     label: "Explore",
     links: [
-      { name: "Store",        href: "/store",        external: false },
-      { name: "What is Kief", href: "/what-is-kief",  external: false },
-      { name: "Community",    href: "/community",     external: false },
-      { name: "Process",      href: "/process",       external: false },
-      { name: "Hemp",         href: "/hemp",          external: false },
-      { name: "Journal",      href: "/journal",       external: false },
+      { name: "Shop", href: "/store", external: false },
+      { name: "Collections", href: "/collections", external: false },
+      { name: "What is Kief", href: "/what-is-kief", external: false },
+      { name: "Our Makers", href: "/our-makers", external: false },
+      { name: "Journal", href: "/journal", external: false },
+      { name: "Community", href: "/community", external: false },
+      { name: "Care", href: "/care", external: false },
+      { name: "Shipping", href: "/shipping", external: false },
     ],
   },
   {

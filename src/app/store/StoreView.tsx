@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import useReveal from "@/components/useReveal";
 import JoinForm from "@/components/JoinForm";
 import type { Product } from "@/lib/content";
@@ -7,6 +8,7 @@ import type { Product } from "@/lib/content";
 
 export default function StoreView({ items, note }: { items: Product[]; note: string }) {
   useReveal();
+  const ready = items.filter((p) => p.ready);
 
   return (
     <div style={{ display: "flex", flexDirection: "column" }}>
@@ -54,6 +56,17 @@ export default function StoreView({ items, note }: { items: Product[]; note: str
             </a>
           ))}
         </div>
+      </section>
+
+      <section id="ready" className="container-clean ready">
+        <p className="eyebrow reveal">Ready to ship</p>
+        <h2 className="reveal d1">Finished, <em>and waiting.</em></h2>
+        {ready.length ? (
+          <ul>{ready.map((p) => <li key={p.id}><span>{[p.name, p.sizes && `Sizes ${p.sizes}`, p.price].filter(Boolean).join(" · ")}</span><a className="kief-link" href={`https://wa.me/94721542069?text=${encodeURIComponent(`Hello Kief, is ${p.name} ready to ship?`)}`} target="_blank" rel="noopener noreferrer">Order on WhatsApp</a></li>)}</ul>
+        ) : (
+          <p className="text-muted">Pieces that are already made will be listed here.</p>
+        )}
+        <p className="text-muted">Women&apos;s pieces are coming soon. <Link href="/women" className="kief-link">Read more</Link></p>
       </section>
 
       {/* FOOTER BAND */}

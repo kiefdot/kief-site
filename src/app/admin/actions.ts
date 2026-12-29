@@ -18,7 +18,7 @@ export async function saveProduct(f: FormData) {
   await guard();
   const all = await getProducts();
   const id = s(f, "id") || `${slugify(s(f, "name")) || "product"}-${Date.now().toString(36)}`;
-  const p = { id, name: s(f, "name"), description: s(f, "description"), price: s(f, "price"), sizes: s(f, "sizes"), count: s(f, "count"), image: s(f, "image"), visible: f.get("visible") === "on" };
+  const p = { id, name: s(f, "name"), description: s(f, "description"), price: s(f, "price"), sizes: s(f, "sizes"), count: s(f, "count"), image: s(f, "image"), visible: f.get("visible") === "on", ready: f.get("ready") === "on" };
   const i = all.findIndex((x) => x.id === id);
   if (i < 0) all.push(p); else all[i] = p;
   await writeJSON("products", all);

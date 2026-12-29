@@ -8,13 +8,17 @@ import { usePathname } from "next/navigation";
 // All nav CSS lives in globals.css — no <style> tag (hydration fix)
 
 const links = [
+  { label: "Shop",         href: "/store" },
+  { label: "Collections",  href: "/collections" },
   { label: "What is Kief", href: "/what-is-kief" },
-  { label: "Hemp",         href: "/hemp" },
-  { label: "Store",        href: "/store" },
-  { label: "Community",    href: "/community" },
-  { label: "Process",      href: "/process" },
+  { label: "Our Makers",   href: "/our-makers" },
   { label: "Journal",      href: "/journal" },
 ];
+const more = [
+  ["Our Promise", "/our-promise"], ["Material Library", "/materials"], ["Hemp", "/hemp"], ["Process", "/process"],
+  ["Care", "/care"], ["Earth", "/earth"], ["Community", "/community"], ["Shipping", "/shipping"],
+];
+const soon = [["Women", "/women"], ["Linen", "/linen"], ["Accessories", "/accessories"], ["Home & Living", "/home-living"]];
 
 export default function Navigation() {
   const [open, setOpen] = useState(false);
@@ -78,7 +82,11 @@ export default function Navigation() {
 
       <div id="kief-menu" className={`kief-mobile-menu ${open ? "open" : ""}`} aria-hidden={!open}>
         <ul>{links.map(item)}</ul>
-        <p className="kief-mobile-footer">From the Leaf, For the Life.</p>
+        <div className="menu-more">{more.map(([l, h]) => <Link key={h} href={h} onClick={() => setOpen(false)}>{l}</Link>)}</div>
+        <div className="menu-foot">
+          <p className="kief-mobile-footer">From the Leaf, For the Life.</p>
+          <div className="menu-soon"><span>Coming soon</span>{soon.map(([l, h]) => <Link key={h} href={h} onClick={() => setOpen(false)}>{l}</Link>)}</div>
+        </div>
       </div>
     </>
   );
