@@ -1,7 +1,8 @@
 "use client";
 
 import { useState, useRef } from "react";
-import Image from "next/image";
+import Image, { getImageProps } from "next/image";
+import { Stitch, Note } from "@/components/Handmade";
 import Link from "next/link";
 import useReveal from "@/components/useReveal";
 
@@ -20,6 +21,10 @@ export default function Home() {
     { src: "/images/process5.png", alt: "Hemp garment production step 5 — Kief Sri Lanka" },
   ];
 
+  const { props: desktopHero } = getImageProps({ src: "/images/mainpic.png", alt: "", width: 1920, height: 1080, sizes: "100vw", priority: true });
+  const { props: { srcSet: mobileSet } } = getImageProps({ src: "/images/mainpic-mobile.png", alt: "", width: 1400, height: 2100, sizes: "100vw" });
+  const mobileHero = { srcSet: mobileSet };
+
   // Touch handling for process strip
   const stripRef = useRef<HTMLDivElement>(null);
   const touchStartX = useRef(0);
@@ -35,44 +40,15 @@ export default function Home() {
         and you can swap the src in later without touching any other code.
       */}
       <section style={{ height: "100svh", position: "relative", overflow: "hidden" }}>
-        {/* Desktop image — hidden below 768px */}
-        <Image
-          src="/images/mainpic.png"
-          alt="Kief Campaign"
-          fill
-          priority
-          sizes="100vw"
-          quality={100}
-          style={{ objectFit: "cover", objectPosition: "center" }}
-          className="hero-desktop"
-        />
-        {/* Mobile image — hidden above 768px. Swap src to your portrait crop. */}
-        <Image
-          src="/images/mainpic-mobile.png"
-          alt="Kief Campaign"
-          fill
-          priority
-          sizes="100vw"
-          quality={100}
-          style={{ objectFit: "cover", objectPosition: "center top" }}
-          className="hero-mobile"
-          onError={(e) => {
-            // Graceful fallback: if mobile image not found, hide it so desktop shows
-            (e.currentTarget as HTMLImageElement).style.display = "none";
-          }}
-        />
-        <style>{`
-          .hero-desktop { display: block; }
-          .hero-mobile  { display: none;  }
-          @media (max-width: 768px) {
-            .hero-desktop { display: none;  }
-            .hero-mobile  { display: block; }
-          }
-        `}</style>
+        <picture>
+          <source media="(max-width: 768px)" srcSet={mobileHero.srcSet} sizes="100vw" />
+          <img {...desktopHero} alt="Man wearing a Kief hemp shirt" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }} />
+        </picture>
         <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to top, rgba(14,13,11,0.72) 0%, rgba(14,13,11,0.12) 55%, rgba(14,13,11,0.28) 100%)" }} />
 
         {/* logo + tagline */}
         <div style={{ position: "absolute", bottom: "clamp(2.5rem,6vw,5rem)", left: "clamp(1.5rem,5vw,5rem)" }}>
+          <h1 className="sr-only">Kief: hemp and linen clothing from Sri Lanka</h1>
           <div className="animate-blur-in">
             <Image src="/images/logo-v2.png" alt="Kief" width={220} height={80} priority
               style={{ width: "clamp(120px,16vw,220px)", height: "auto" }} />
@@ -89,16 +65,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ── MARQUEE ───────────────────────────────────────────────────── */}
-      <div style={{ borderTop: "1px solid rgba(240,237,232,0.05)", borderBottom: "1px solid rgba(240,237,232,0.05)", padding: "1.25rem 0", overflow: "hidden" }}>
-        <div className="marquee-track">
-          {["Hemp & Linen", "Built Slowly", "Released Briefly", "Sri Lanka", "Cycle One", "From the Leaf", "Natural Fibres",
-            "Hemp & Linen", "Built Slowly", "Released Briefly", "Sri Lanka", "Cycle One", "From the Leaf", "Natural Fibres"].map((t, i) => (
-            <span key={i} className="marquee-item">{t}</span>
-          ))}
-        </div>
-      </div>
-
       {/* ── PHILOSOPHY ────────────────────────────────────────────────── */}
       <section className="container-clean section-padding">
         <div style={{ maxWidth: "36rem" }}>
@@ -106,24 +72,8 @@ export default function Home() {
           <p className="font-serif reveal d1" style={{ fontSize: "clamp(2.4rem,5.5vw,4rem)", fontWeight: 300, lineHeight: 1.15, marginTop: "1.5rem" }}>
             Built slowly.<br />Released briefly.
           </p>
-        </div>
-      </section>
-
-      <hr className="rule" />
-
-      {/* ── MATERIAL TEXT ─────────────────────────────────────────────── */}
-      <section className="container-clean section-padding">
-        <div className="grid-2">
-          <p className="font-serif reveal" style={{ fontSize: "clamp(1.25rem,2.2vw,1.6rem)", fontWeight: 300, lineHeight: 1.75, fontStyle: "italic" }}>
-            We work with materials that take time.
-            That grow slowly.
-            That change with use.
-          </p>
-          <p className="font-serif reveal d2" style={{ fontSize: "clamp(1.25rem,2.2vw,1.6rem)", fontWeight: 300, lineHeight: 1.75, color: "var(--muted)" }}>
-            Hemp. Linen.<br />
-            Not because they are trends,<br />
-            but because they hold a process within them.
-          </p>
+          <p className="text-muted reveal d2" style={{ marginTop: "1.5rem" }}>Hemp and linen shirts, designed and sewn by hand in Sri Lanka.</p>
+          <div style={{ marginTop: "2rem" }}><Note>fifteen shirts. each one numbered.</Note></div>
         </div>
       </section>
 
@@ -208,59 +158,17 @@ export default function Home() {
         </p>
       </section>
 
-      {/* ── STATS ─────────────────────────────────────────────────────── */}
-      <section style={{ borderTop: "1px solid rgba(240,237,232,0.05)", borderBottom: "1px solid rgba(240,237,232,0.05)" }}>
-        <div className="grid-stats">
-          {[
-            { num: "01",   label: "Cycle",   sub: "First release — limited run" },
-            { num: "100%", label: "Natural", sub: "Hemp & linen, nothing synthetic" },
-          ].map(({ num, label, sub }) => (
-            <div key={label} className="reveal" style={{ background: "var(--bg)", padding: "clamp(2.5rem,6vw,5rem) clamp(1.5rem,4vw,4rem)" }}>
-              <p className="font-serif" style={{ fontSize: "clamp(4rem,11vw,8rem)", fontWeight: 300, lineHeight: 1, letterSpacing: "-0.02em", color: "var(--accent)" }}>{num}</p>
-              <p className="eyebrow" style={{ color: "var(--fg)", marginTop: "1.25rem" }}>{label}</p>
-              <p className="text-muted" style={{ fontSize: "clamp(0.85rem,1.4vw,1rem)", marginTop: "0.6rem", lineHeight: 1.7 }}>{sub}</p>
-            </div>
-          ))}
-        </div>
-      </section>
+      <Stitch />
 
-      {/* ── PROCESS ───────────────────────────────────────────────────── */}
       <section className="container-clean section-padding">
-        <div style={{ maxWidth: "40rem" }}>
-          <p className="eyebrow reveal">Process</p>
-          <h2 className="font-serif reveal d1" style={{ fontSize: "clamp(2.4rem,5.5vw,4.2rem)", fontWeight: 300, lineHeight: 1.15, marginTop: "1.5rem", letterSpacing: "-0.01em" }}>
-            From the Leaf,<br /><em>For the Life.</em>
-          </h2>
-          <p className="text-muted reveal d2" style={{ fontSize: "clamp(0.9rem,1.6vw,1.05rem)", lineHeight: 1.9, marginTop: "2rem", maxWidth: "28rem" }}>
-            Every piece begins long before it is worn.
-            In the soil. In the fiber.
-            In the hands that shape it.
-          </p>
-          <Link href="/process" className="kief-link reveal d3" style={{ display: "inline-flex", marginTop: "2rem" }}>
-            Our Process <span className="arrow">→</span>
-          </Link>
-        </div>
-      </section>
-
-      {/* ── COMMUNITY ─────────────────────────────────────────────────── */}
-      <section style={{ borderTop: "1px solid rgba(240,237,232,0.05)", borderBottom: "1px solid rgba(240,237,232,0.05)" }}>
-        <div className="container-clean section-padding">
-          <div className="grid-2">
-            <div>
-              <p className="eyebrow reveal">Community</p>
-              <p className="font-serif reveal d1" style={{ fontSize: "clamp(1.8rem,3.5vw,2.8rem)", fontWeight: 300, lineHeight: 1.2, marginTop: "1.5rem" }}>
-                A part of Kief exists<br />beyond clothing.
-              </p>
-            </div>
-            <div className="reveal d2" style={{ display: "flex", flexDirection: "column", gap: "1.5rem" }}>
-              <p className="text-muted" style={{ fontSize: "clamp(0.9rem,1.5vw,1rem)", lineHeight: 1.9 }}>
-                Built with and for communities in Sri Lanka.
-                Every purchase sustains the hands and land behind the cloth.
-              </p>
-              <Link href="/community" className="kief-link" style={{ alignSelf: "flex-start" }}>
-                Explore Community <span className="arrow">→</span>
-              </Link>
-            </div>
+        <div className="grid-2">
+          <div>
+            <h2 className="font-serif reveal" style={{ fontSize: "clamp(1.8rem,3.5vw,2.8rem)", fontWeight: 300, marginBottom: "1.5rem" }}>Made in small runs.</h2>
+            <Link href="/process" className="kief-link reveal">How it is made <span className="arrow">→</span></Link>
+          </div>
+          <div>
+            <h2 className="font-serif reveal" style={{ fontSize: "clamp(1.8rem,3.5vw,2.8rem)", fontWeight: 300, marginBottom: "1.5rem" }}>30% goes back.</h2>
+            <Link href="/community" className="kief-link reveal">Community <span className="arrow">→</span></Link>
           </div>
         </div>
       </section>
@@ -270,7 +178,7 @@ export default function Home() {
         <Image src="/images/collection.png" alt="Cycle One" fill sizes="100vw" quality={90} style={{ objectFit: "cover" }} />
         <div style={{ position: "absolute", inset: 0, background: "rgba(14,13,11,0.55)" }} />
         <div style={{ position: "absolute", inset: 0, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: "1.5rem" }}>
-          <p className="eyebrow" style={{ color: "rgba(240,237,232,0.35)" }}>Coming Soon</p>
+          <p className="eyebrow" style={{ color: "rgba(240,237,232,0.35)" }}>Coming soon</p>
           <p className="font-serif" style={{ fontSize: "clamp(2rem,5vw,3.5rem)", fontWeight: 300, letterSpacing: "0.02em" }}>Cycle One</p>
           <span className="kief-link" style={{ pointerEvents: "none" }}>
             Shop the Collection <span className="arrow">→</span>

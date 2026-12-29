@@ -11,14 +11,7 @@ const NAV = [
       { name: "What is Kief", href: "/what-is-kief",  external: false },
       { name: "Community",    href: "/community",     external: false },
       { name: "Process",      href: "/process",       external: false },
-    ],
-  },
-  {
-    label: "Materials",
-    links: [
-      { name: "Hemp",        href: "/hemp",        external: false },
-      { name: "Linen",       href: "/linen",       external: false },
-      { name: "Accessories", href: "/accessories", external: false },
+      { name: "Hemp",         href: "/hemp",          external: false },
     ],
   },
   {
@@ -50,9 +43,6 @@ export default function Footer() {
               height={34}
               style={{ width: 90, height: "auto", opacity: 0.55 }}
             />
-            <p style={{ fontSize: "0.78rem", color: "var(--muted)", lineHeight: 1.85 }}>
-              Built through process.<br />Designed with intention.
-            </p>
             <p style={{ fontFamily: "var(--font-serif,'Cormorant Garamond',serif)", fontStyle: "italic", fontSize: "clamp(0.9rem,1.5vw,1.05rem)", fontWeight: 300, color: "rgba(240,237,232,0.18)", lineHeight: 1.4 }}>
               From the Leaf, For the Life.
             </p>
@@ -148,16 +138,6 @@ export default function Footer() {
         {/* ── BOTTOM BAR ──────────────────────────────────────────────── */}
         <div style={{ borderTop: "1px solid rgba(240,237,232,0.05)", paddingTop: "1.75rem", display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "1rem" }}>
           <p className="eyebrow">© {new Date().getFullYear()} Kief — Sri Lanka</p>
-          <div style={{ display: "flex", gap: "2.5rem" }}>
-            {["Privacy", "Terms"].map((t) => (
-              <a key={t} href="#" className="eyebrow" style={{ transition: "opacity 0.2s" }}
-                onMouseEnter={(e) => (e.currentTarget.style.opacity = "0.4")}
-                onMouseLeave={(e) => (e.currentTarget.style.opacity = "1")}
-              >
-                {t}
-              </a>
-            ))}
-          </div>
         </div>
 
       </div>

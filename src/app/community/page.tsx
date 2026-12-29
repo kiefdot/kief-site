@@ -1,158 +1,25 @@
 "use client";
 
-import { useState } from "react";
-import Image from "next/image";
 import useReveal from "@/components/useReveal";
+import { Stitch, Note } from "@/components/Handmade";
 
 export default function Community() {
   useReveal();
 
-  const [drop, setDrop] = useState(1);
-  const treesPlanted = [1000, 3000, 5000];
-  const pct = ((drop - 1) / 2) * 100;
-
   return (
     <div style={{ display: "flex", flexDirection: "column" }}>
-
       <section className="container-clean section-padding">
         <p className="eyebrow reveal">Community</p>
-        <h1 className="font-serif reveal d1" style={{ fontSize: "clamp(2.6rem,6vw,5rem)", fontWeight: 300, lineHeight: 1.05, letterSpacing: "-0.02em", marginTop: "1.5rem" }}>
-          Built beyond<br /><em>clothing.</em>
+        <h1 className="font-serif reveal d1" style={{ fontSize: "clamp(2.6rem,6vw,5rem)", fontWeight: 300, lineHeight: 1.05, marginTop: "1.5rem" }}>
+          30% of Cycle One profit<br /><em>goes back.</em>
         </h1>
-        <p className="text-muted reveal d2" style={{ fontSize: "clamp(0.85rem,1.1vw,0.95rem)", lineHeight: 1.9, marginTop: "2rem", maxWidth: "30rem" }}>
-          A part of Kief exists beyond the garment — directed outward, into the land and communities that make it possible.
+        <p className="text-muted reveal d2" style={{ marginTop: "2rem", maxWidth: "30rem" }}>
+          It goes to community work in Sri Lanka. We will show what it paid for, with receipts.
         </p>
+        <div style={{ marginTop: "2rem" }}><Note>small, real and written down.</Note></div>
       </section>
 
-      <section style={{ borderTop: "1px solid rgba(240,237,232,0.05)", borderBottom: "1px solid rgba(240,237,232,0.05)" }}>
-        <div className="container-clean section-padding">
-          <div className="grid-2">
-            <div>
-              <p className="eyebrow reveal" style={{ marginBottom: "1rem" }}>Impact</p>
-              <p className="font-serif reveal d1" style={{ fontSize: "clamp(5rem,12vw,9rem)", fontWeight: 300, lineHeight: 0.9, letterSpacing: "-0.03em", color: "var(--accent)" }}>30%</p>
-            </div>
-            <div style={{ display: "flex", flexDirection: "column", gap: "1.5rem" }}>
-              <p className="font-serif reveal d1" style={{ fontSize: "clamp(1.1rem,2.5vw,1.8rem)", fontWeight: 300, lineHeight: 1.3 }}>
-                of all profits from our first cycle are directed entirely into the Kumbuk tree planting initiative — no split, no delay.
-              </p>
-              <p className="text-muted reveal d2" style={{ fontSize: "clamp(0.85rem,1.1vw,0.95rem)", lineHeight: 1.9 }}>
-                Every piece from Cycle 01 is a direct contribution to restoring native forest across Sri Lanka.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="container-clean section-padding" style={{ textAlign: "center" }}>
-        <p className="font-serif reveal" style={{ fontSize: "clamp(1.5rem,4vw,3rem)", fontWeight: 300, lineHeight: 1.25, maxWidth: "26ch", margin: "0 auto" }}>
-          This is not just clothing.<br /><em>It is a process extended into the land around it.</em>
-        </p>
-      </section>
-
-      <hr className="rule" />
-
-      <section className="container-clean section-padding">
-        <p className="eyebrow reveal" style={{ marginBottom: "3rem" }}>Cycle One Kief Community Initiative</p>
-        <div style={{ display: "flex", flexDirection: "column", gap: "clamp(4rem,8vw,7rem)" }}>
-
-          <div className="reveal d1">
-            <div className="grid-2">
-              <div style={{ display: "flex", flexDirection: "column", gap: "1.25rem", justifyContent: "center" }}>
-                <p className="eyebrow" style={{ opacity: 0.35 }}>01</p>
-                <h3 className="font-serif" style={{ fontSize: "clamp(1.3rem,3vw,2.2rem)", fontWeight: 300, lineHeight: 1.2 }}>
-                  1,000 Kumbuk trees — planted across Sri Lanka
-                </h3>
-                <p className="text-muted" style={{ fontSize: "clamp(0.85rem,1.1vw,0.95rem)", lineHeight: 1.85 }}>
-                  Kumbuk — a native conservation species, planted across Sri Lanka as part of a long-term reforestation effort on government-protected land. A quiet, permanent act of restoration that grows with every cycle.
-                </p>
-              </div>
-              <div className="img-zoom" style={{ position: "relative", height: "clamp(240px,35vw,460px)" }}>
-                <Image src="/images/community_trees.jpg" alt="1,000 Kumbuk trees planting programme" fill style={{ objectFit: "cover" }} />
-              </div>
-            </div>
-          </div>
-
-        </div>
-      </section>
-
-      <hr className="rule" />
-
-      <section className="container-clean section-padding" style={{ textAlign: "center" }}>
-        <p className="font-serif reveal" style={{ fontSize: "clamp(0.9rem,1.5vw,1.1rem)", fontStyle: "italic", color: "var(--muted)", marginBottom: "3rem" }}>
-          Planting Projection
-        </p>
-        <p className="font-serif reveal d1" style={{ fontSize: "clamp(1.1rem,2.5vw,1.7rem)", fontWeight: 300, maxWidth: "30ch", margin: "0 auto 3rem" }}>
-          5,000 Kumbuk trees across three cycles
-        </p>
-
-        <div className="reveal d2" style={{ maxWidth: "380px", margin: "0 auto 3rem", padding: "0 1rem" }}>
-          <div
-            style={{ position: "relative", height: "2px", background: "rgba(240,237,232,0.08)", cursor: "pointer", userSelect: "none" }}
-            onClick={(e) => {
-              const rect = e.currentTarget.getBoundingClientRect();
-              const p = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
-              setDrop(Math.round(p * 2) + 1);
-            }}
-          >
-            <div style={{ position: "absolute", left: 0, top: 0, bottom: 0, width: `${pct}%`, background: "var(--accent)", transition: "width .4s cubic-bezier(.16,1,.3,1)" }} />
-            <div
-              style={{ position: "absolute", top: "50%", left: `${pct}%`, width: 16, height: 16, background: "var(--accent)", borderRadius: "50%", transform: "translate(-50%,-50%)", cursor: "grab" }}
-              onMouseDown={(e) => {
-                e.preventDefault();
-                const track = e.currentTarget.parentElement as HTMLElement;
-                const move = (ev: MouseEvent) => {
-                  const r = track.getBoundingClientRect();
-                  const p = Math.max(0, Math.min(1, (ev.clientX - r.left) / r.width));
-                  setDrop(Math.round(p * 2) + 1);
-                };
-                const up = () => { document.removeEventListener("mousemove", move); document.removeEventListener("mouseup", up); };
-                document.addEventListener("mousemove", move);
-                document.addEventListener("mouseup", up);
-              }}
-              onTouchMove={(e) => {
-                const track = (e.currentTarget.parentElement as HTMLElement);
-                const r = track.getBoundingClientRect();
-                const p = Math.max(0, Math.min(1, (e.touches[0].clientX - r.left) / r.width));
-                setDrop(Math.round(p * 2) + 1);
-              }}
-            />
-          </div>
-          <div style={{ display: "flex", justifyContent: "space-between", marginTop: "1.5rem" }}>
-            {[1, 2, 3].map((d) => (
-              <button key={d} onClick={() => setDrop(d)} style={{ fontFamily: "var(--serif)", fontSize: "clamp(0.8rem,1.4vw,1rem)", fontStyle: "italic", color: d === drop ? "var(--accent)" : "var(--muted)", background: "none", border: "none", cursor: "pointer", transition: "color .2s", fontWeight: 300, padding: "0.25rem" }}>
-                Cycle 0{d}
-              </button>
-            ))}
-          </div>
-        </div>
-
-        <p className="font-serif reveal d3" style={{ fontSize: "clamp(4.5rem,13vw,9rem)", fontWeight: 300, lineHeight: 1, letterSpacing: "-0.03em", color: "var(--accent)" }}>
-          {treesPlanted[drop - 1].toLocaleString()}
-        </p>
-        <p className="font-serif reveal d4" style={{ fontSize: "clamp(0.85rem,1.4vw,1rem)", fontStyle: "italic", color: "var(--muted)", marginTop: "1.25rem" }}>
-          Kumbuk trees planted across Sri Lanka
-        </p>
-      </section>
-
-      <hr className="rule" />
-
-      <section className="container-clean section-padding" style={{ display: "flex", flexDirection: "column", gap: "4rem" }}>
-        {[
-          { label: "Why it matters", body: ["Kumbuk trees are native to Sri Lanka's riverbanks and forests — slow-growing, deep-rooted, and vital to the ecosystems they anchor.", "Planting them on government-protected conservation land means they are safeguarded. This is permanence, not gesture."] },
-          { label: "Approach", body: ["We begin with 1,000 trees in Cycle 01. Each subsequent cycle adds to that number — 3,000 by Cycle 02, 5,000 by Cycle 03.", "Rooted in Sri Lanka, growing with every release."] },
-        ].map((block) => (
-          <div key={block.label} className="grid-2">
-            <p className="eyebrow reveal">{block.label}</p>
-            <div style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>
-              {block.body.map((t, i) => (
-                <p key={i} className={`reveal d${i + 1}`} style={{ fontSize: "clamp(0.95rem,1.6vw,1.1rem)", lineHeight: 1.9, color: i === 0 ? "var(--fg)" : "var(--muted)" }}>{t}</p>
-              ))}
-            </div>
-          </div>
-        ))}
-      </section>
-
-      <hr className="rule" />
+      <Stitch />
 
       <section className="container-clean section-padding" style={{ textAlign: "center" }}>
         <div style={{ maxWidth: "36rem", margin: "0 auto" }}>
@@ -161,7 +28,7 @@ export default function Community() {
             Join the Kief Community.
           </h3>
           <p className="text-muted reveal d2" style={{ fontSize: "clamp(0.85rem,1.1vw,0.95rem)", lineHeight: 1.9, marginBottom: "2.5rem" }}>
-            Updates on releases, initiatives, and community impact.<br />No spam — only meaningful updates.
+            News on releases and where the money went.
           </p>
           <form
             action="https://formspree.io/f/myknorrq"
@@ -169,7 +36,9 @@ export default function Community() {
             className="reveal d3"
             style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", gap: "0" }}
           >
+            <label htmlFor="email" className="sr-only">Email address</label>
             <input
+              id="email"
               type="email"
               name="email"
               required
@@ -187,54 +56,6 @@ export default function Community() {
               Join
             </button>
           </form>
-        </div>
-      </section>
-
-      <section style={{ borderTop: "1px solid rgba(240,237,232,0.05)" }}>
-        <div className="container-clean section-padding" style={{ textAlign: "center" }}>
-          <p className="eyebrow reveal" style={{ marginBottom: "1.5rem" }}>Future</p>
-          <p className="font-serif reveal d1" style={{ fontSize: "clamp(1.7rem,4vw,3rem)", fontWeight: 300, lineHeight: 1.2 }}>
-            This is only the beginning.
-          </p>
-          <p className="text-muted reveal d2" style={{ fontSize: "clamp(0.85rem,1.1vw,0.95rem)", lineHeight: 1.9, marginTop: "1.25rem", maxWidth: "28rem", marginLeft: "auto", marginRight: "auto" }}>
-            As Kief grows, so will the forest.
-          </p>
-        </div>
-      </section>
-
-      <section style={{ borderTop: "1px solid rgba(240,237,232,0.05)" }}>
-        <div className="container-clean section-padding" style={{ textAlign: "center" }}>
-          <p className="eyebrow reveal" style={{ marginBottom: "1.5rem" }}>Read More</p>
-          <p className="font-serif reveal d1" style={{ fontSize: "clamp(1.4rem,3vw,2.2rem)", fontWeight: 300, lineHeight: 1.2, marginBottom: "0.75rem" }}>
-            Our Community Initiative
-          </p>
-          <p className="text-muted reveal d2" style={{ fontSize: "clamp(0.85rem,1.1vw,0.95rem)", lineHeight: 1.9, maxWidth: "28rem", margin: "0 auto 2.5rem" }}>
-            Download our full Kief Community Initiative document to learn more about what we are building.
-          </p>
-          <div className="reveal d3">
-            <a
-              href="/kief-community-initiative.pdf"
-              download
-              style={{
-                display: "inline-flex",
-                alignItems: "center",
-                gap: "0.75rem",
-                fontFamily: "var(--font-sans,'DM Sans',sans-serif)",
-                fontSize: "9px",
-                letterSpacing: "0.35em",
-                textTransform: "uppercase",
-                color: "#ffffff",
-                background: "var(--accent)",
-                padding: "1rem 2.5rem",
-                textDecoration: "none",
-                transition: "opacity .25s",
-              }}
-              onMouseEnter={(e) => (e.currentTarget.style.opacity = "0.75")}
-              onMouseLeave={(e) => (e.currentTarget.style.opacity = "1")}
-            >
-              Download PDF ↓
-            </a>
-          </div>
         </div>
       </section>
 

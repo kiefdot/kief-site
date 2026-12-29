@@ -12,8 +12,6 @@ const links = [
   { label: "Store",        href: "/store" },
   { label: "Community",    href: "/community" },
   { label: "Process",      href: "/process" },
-  { label: "Linen",        href: "/linen" },
-  { label: "Accessories",  href: "/accessories" },
 ];
 
 export default function Navigation() {

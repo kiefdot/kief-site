@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Cormorant_Garamond, DM_Sans } from "next/font/google";
+import { Caveat, Cormorant_Garamond, DM_Sans } from "next/font/google";
 import "./globals.css";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
@@ -18,6 +18,8 @@ const sans = DM_Sans({
   variable: "--font-sans",
   display: "swap",
 });
+
+const hand = Caveat({ subsets: ["latin"], weight: ["400"], variable: "--font-hand", display: "swap" });
 
 // ✅ FULL SEO + PREVIEW + GOOGLE VERIFICATION
 export const metadata: Metadata = {
@@ -44,13 +46,6 @@ export const metadata: Metadata = {
       "Premium hemp & linen garments crafted in Sri Lanka. Conscious fashion, small-batch production.",
     url: "https://kiefdot.com",
     siteName: "Kief",
-    images: [
-      {
-        url: "/images/preview-new.png",
-        width: 1200,
-        height: 630,
-      },
-    ],
     type: "website",
   },
 
@@ -60,7 +55,6 @@ export const metadata: Metadata = {
     title: "Kief — From the Leaf, For the Life.",
     description:
       "Premium hemp & linen garments crafted in Sri Lanka.",
-    images: ["/images/preview-new.png"],
   },
 };
 
@@ -70,7 +64,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${serif.variable} ${sans.variable}`}>
+    <html lang="en" className={`${serif.variable} ${sans.variable} ${hand.variable}`}>
       <body>
         <Navigation />
         <main className="min-h-screen pt-16">{children}</main>
