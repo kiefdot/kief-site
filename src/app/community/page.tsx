@@ -1,6 +1,7 @@
 "use client";
 
 import useReveal from "@/components/useReveal";
+import PdfPreview from "@/components/PdfPreview";
 import Photo from "@/components/Photo";
 import JoinForm from "@/components/JoinForm";
 
@@ -20,6 +21,15 @@ export default function Community() {
       </section>
 
       <div className="container-clean"><Photo effect="drift" src="/images/community_trees.jpg" alt="Seedlings growing in nursery bags" width={5469} height={3646} sizes="(max-width:768px) 100vw, 80vw" /></div>
+
+      {/* To swap the PDF: replace public/kief-community-initiative.pdf, then
+          pdftoppm -jpeg -scale-to-x 1600 -scale-to-y -1 <pdf> public/pdf-preview/community/p
+          and set the page count below. */}
+      <section className="container-clean section-padding">
+        <p className="eyebrow reveal" style={{ marginBottom: "1.5rem", textAlign: "center" }}>Read more</p>
+        <h2 className="font-serif reveal d1" style={{ fontSize: "clamp(2.1rem,4vw,3.25rem)", fontWeight: 300, textAlign: "center", marginBottom: "2.5rem" }}>Our community initiative.</h2>
+        <PdfPreview title="Kief Community Initiative" file="/kief-community-initiative.pdf" dir="/pdf-preview/community" pages={11} />
+      </section>
 
       <section id="join" className="container-clean section-padding" style={{ textAlign: "center", scrollMarginTop: "4rem" }}>
         <div style={{ maxWidth: "36rem", margin: "0 auto" }}>

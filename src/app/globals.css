@@ -710,3 +710,15 @@ input[type="range"]::-webkit-slider-thumb {
 
 .footer-line { margin: 0 0 3rem; text-align: center; font: italic 300 clamp(0.95rem, 1.4vw, 1.1rem)/1.7 var(--serif); color: #d8d0c0; }
 .footer-line cite { display: block; margin-top: 0.6rem; font: normal 300 10px var(--sans); letter-spacing: 0.22em; text-transform: uppercase; color: #a9c08f; }
+
+/* PDF preview */
+.pdf { max-width: 64rem; margin: 0 auto; }
+.pdf button { background: none; border: 0; cursor: pointer; color: var(--fg); padding: 0; }
+.pdf .pdf-page { display: block; width: 100%; box-shadow: 0 30px 60px rgba(0,0,0,0.5); }
+.pdf-page img, .pdf-strip img { display: block; width: 100%; height: auto; }
+.pdf-bar { display: flex; justify-content: center; align-items: center; gap: 1.5rem; margin-top: 1rem; font-size: 13px; letter-spacing: 0.18em; }
+.pdf .pdf-bar button { min-width: 44px; min-height: 44px; font-size: 1.2rem; }
+.pdf-strip { display: flex; gap: 0.75rem; overflow-x: auto; padding: 1rem 0; }
+.pdf .pdf-strip button { flex: 0 0 7.5rem; opacity: 0.5; border-bottom: 2px solid transparent; }
+.pdf .pdf-strip button.on { opacity: 1; border-color: #c8b79b; }
+.pdf-actions { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 2rem; margin-top: 1.5rem; }
