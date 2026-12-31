@@ -13,6 +13,7 @@ export default function FlipBook({ title, file, dir, pages }: { title: string; f
   const [portrait, setPortrait] = useState(false);
   const [muted, setMuted] = useState(false);
   const [canFull, setCanFull] = useState(false);
+  const [full, setFull] = useState(false);
   const src = (n: number) => `${dir}/p-${String(n).padStart(2, "0")}.jpg`;
 
   useEffect(() => {
@@ -61,7 +62,7 @@ export default function FlipBook({ title, file, dir, pages }: { title: string; f
       const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       const pf = new PageFlip(root, {
         width: 800, height: 447, size: "stretch" as never,
-        minWidth: 330, maxWidth: 800, minHeight: 184, maxHeight: 447,
+        minWidth: 330, maxWidth: 1400, minHeight: 184, maxHeight: 782,
         showCover: true, usePortrait: true, mobileScrollSupport: true,
         drawShadow: true, maxShadowOpacity: 0.55, flippingTime: still ? 1 : 1000,
       });
@@ -77,14 +78,25 @@ export default function FlipBook({ title, file, dir, pages }: { title: string; f
     const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { io.disconnect(); build(); } }, { rootMargin: "600px" });
     io.observe(wrap.current!);
 
+    // page-flip only re-measures on window resize, which full screen does not always fire.
+    const ro = new ResizeObserver(() => book.current?.update());
+    ro.observe(host.current!);
+
     return () => {
       gone = true;
+      ro.disconnect();
       io.disconnect();
       book.current?.destroy();
       book.current = null;
       audio?.close();
     };
   }, [dir, pages, title]);
+
+  useEffect(() => {
+    const sync = () => setFull(!!document.fullscreenElement);
+    document.addEventListener("fullscreenchange", sync);
+    return () => document.removeEventListener("fullscreenchange", sync);
+  }, []);
 
   const next = () => book.current?.flipNext();
   const prev = () => book.current?.flipPrev();
@@ -111,7 +123,7 @@ export default function FlipBook({ title, file, dir, pages }: { title: string; f
       <p className="flip-hint">Drag a corner, tap a page or use the arrows.</p>
       <div className="flip-tools">
         <button onClick={() => { sound.current = muted; setMuted(!muted); }} aria-pressed={!muted}>{muted ? "Sound off" : "Sound on"}</button>
-        {canFull && <button onClick={() => (document.fullscreenElement ? document.exitFullscreen() : wrap.current?.requestFullscreen())}>Full screen</button>}
+        {canFull && <button onClick={() => (document.fullscreenElement ? document.exitFullscreen() : wrap.current?.requestFullscreen())}>{full ? "Exit full screen" : "Full screen"}</button>}
         <a href={file} download>Download PDF</a>
       </div>
     </div>

@@ -6,6 +6,7 @@ declare module "page-flip" {
     getOrientation(): "portrait" | "landscape";
     flipNext(): void;
     flipPrev(): void;
+    update(): void;
     destroy(): void;
   }
 }

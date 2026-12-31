@@ -728,9 +728,10 @@ input[type="range"]::-webkit-slider-thumb {
 /* Flip book */
 .flip { max-width: 100rem; margin: 0 auto; text-align: center; outline: none; }
 .flip:focus-visible { outline: 2px solid #c8b79b; outline-offset: 8px; }
-.flip:fullscreen { background: #0e0d0b; display: flex; flex-direction: column; justify-content: center; padding: 2rem; }
-.flip:fullscreen .flip-stage { max-width: min(100%, 140vh); }
+.flip:fullscreen { background: #0e0d0b; display: flex; flex-direction: column; justify-content: center; padding: 1rem; max-width: none; }
 .flip-stage { max-width: 70rem; width: 100%; margin: 0 auto; padding: 1rem 0; transition: translate 0.9s cubic-bezier(0.76,0,0.24,1); filter: drop-shadow(0 28px 36px rgba(0,0,0,0.55)); }
+/* an open spread is about 3.58 wide to 1 high; leave room for the controls */
+.flip:fullscreen .flip-stage { max-width: min(100%, calc((100vh - 15rem) * 3.58)); }
 .flip-stage.at-front { translate: -25% 0; }
 .flip-stage.at-back { translate: 25% 0; }
 .flip-page { background: #f6f1e6; overflow: hidden; cursor: grab; }
