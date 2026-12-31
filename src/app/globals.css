@@ -662,6 +662,20 @@ input[type="range"]::-webkit-slider-thumb {
 .editorial-list span { color: var(--accent); font: 300 1.6rem var(--serif); }
 .editorial-list h2 { font: 300 clamp(1.6rem, 2.6vw, 2.2rem)/1.2 var(--serif); margin: 0; }
 .editorial-list p { color: #bdb7ab; line-height: 1.9; margin: 0; }
+.editorial-list p + p { margin-top: 1rem; }
+.editorial-list p.editorial-tip { color: #ecdcbc; font: italic 300 1.25rem/1.6 var(--serif); }
+.care-symbols { display: flex; flex-wrap: wrap; justify-content: center; gap: 2rem clamp(2rem, 6vw, 5rem); list-style: none; margin-bottom: 0; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: #bdb7ab; text-align: center; }
+.care-symbols li { display: flex; flex-direction: column; align-items: center; gap: 1rem; min-width: 7rem; }
+.care-symbols svg { width: 48px; height: 48px; fill: none; stroke: #c8b79b; stroke-width: 1.4; }
+.care-symbols text { fill: #c8b79b; stroke: none; font-size: 11px; text-anchor: middle; }
+.editorial-quote { max-width: 48rem; text-align: center; font: italic 300 clamp(1.8rem, 3.6vw, 2.8rem)/1.4 var(--serif); color: #ecdcbc; padding-top: clamp(3rem, 7vw, 6rem); }
+.editorial-troubles { max-width: 52rem; padding-top: clamp(3rem, 7vw, 6rem); }
+.editorial-troubles h2 { font: 300 clamp(2rem, 4vw, 3rem) var(--serif); margin: 0 0 2rem; text-align: center; }
+.editorial-troubles details { border-top: 1px solid rgba(240,237,232,0.1); }
+.editorial-troubles summary { cursor: pointer; padding: 1.25rem 0; font: 300 1.35rem var(--serif); list-style: none; display: flex; justify-content: space-between; gap: 1rem; }
+.editorial-troubles summary::after { content: "+"; color: #c8b79b; }
+.editorial-troubles details[open] summary::after { content: "\2212"; }
+.editorial-troubles details p { color: #bdb7ab; line-height: 1.9; margin: 0 0 1.5rem; }
 .editorial-end { display: flex; flex-direction: column; align-items: center; gap: 2rem; text-align: center; padding-top: clamp(3rem, 6vw, 5rem); padding-bottom: clamp(4rem, 8vw, 7rem); }
 @media (max-width: 768px) { .editorial-list section { grid-template-columns: 3rem 1fr; } .editorial-list p { grid-column: 2; } }
 .home-note { display: flex; flex-direction: column; align-items: center; gap: 1.5rem; text-align: center; }
