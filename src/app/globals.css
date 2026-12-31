@@ -473,7 +473,7 @@ input[type="range"]::-webkit-slider-thumb {
 
 .kief-nav { position: fixed; top: 0; left: 0; right: 0; z-index: 200; transition: background 0.4s, transform 0.45s cubic-bezier(0.16, 1, 0.3, 1); }
 .kief-nav.transparent { background: linear-gradient(rgba(14, 13, 11, 0.55), rgba(14, 13, 11, 0)); }
-.kief-nav.solid { background: linear-gradient(rgba(14, 13, 11, 0.92) 35%, rgba(14, 13, 11, 0)); }
+.kief-nav.solid { background: rgba(14, 13, 11, 0.96); }
 .kief-nav.tucked:not(:focus-within) { transform: translateY(-100%); }
 .kief-nav-inner { display: flex; align-items: center; justify-content: space-between; height: 64px; padding: 0 clamp(1.25rem, 3.5vw, 3.5rem); }
 .kief-nav-logo img { display: block; height: 36px; width: auto; }
@@ -711,14 +711,26 @@ input[type="range"]::-webkit-slider-thumb {
 .footer-line { margin: 0 0 3rem; text-align: center; font: italic 300 clamp(0.95rem, 1.4vw, 1.1rem)/1.7 var(--serif); color: #d8d0c0; }
 .footer-line cite { display: block; margin-top: 0.6rem; font: normal 300 10px var(--sans); letter-spacing: 0.22em; text-transform: uppercase; color: #a9c08f; }
 
-/* PDF preview */
-.pdf { max-width: 64rem; margin: 0 auto; }
-.pdf button { background: none; border: 0; cursor: pointer; color: var(--fg); padding: 0; }
-.pdf .pdf-page { display: block; width: 100%; box-shadow: 0 30px 60px rgba(0,0,0,0.5); }
-.pdf-page img, .pdf-strip img { display: block; width: 100%; height: auto; }
-.pdf-bar { display: flex; justify-content: center; align-items: center; gap: 1.5rem; margin-top: 1rem; font-size: 13px; letter-spacing: 0.18em; }
-.pdf .pdf-bar button { min-width: 44px; min-height: 44px; font-size: 1.2rem; }
-.pdf-strip { display: flex; gap: 0.75rem; overflow-x: auto; padding: 1rem 0; }
-.pdf .pdf-strip button { flex: 0 0 7.5rem; opacity: 0.5; border-bottom: 2px solid transparent; }
-.pdf .pdf-strip button.on { opacity: 1; border-color: #c8b79b; }
-.pdf-actions { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 2rem; margin-top: 1.5rem; }
+/* Flip book */
+.flip { max-width: 100rem; margin: 0 auto; text-align: center; outline: none; }
+.flip:focus-visible { outline: 2px solid #c8b79b; outline-offset: 8px; }
+.flip:fullscreen { background: #0e0d0b; display: flex; flex-direction: column; justify-content: center; padding: 2rem; }
+.flip:fullscreen .flip-stage { max-width: min(100%, 140vh); }
+.flip-stage { max-width: 70rem; width: 100%; margin: 0 auto; padding: 1rem 0; transition: translate 0.9s cubic-bezier(0.76,0,0.24,1); filter: drop-shadow(0 28px 36px rgba(0,0,0,0.55)); }
+.flip-stage.at-front { translate: -25% 0; }
+.flip-stage.at-back { translate: 25% 0; }
+.flip-page { background: #f6f1e6; overflow: hidden; cursor: grab; }
+.flip-page img { width: 100%; height: 100%; object-fit: cover; user-select: none; }
+/* paper grain over the print, and the curve of the page into the spine */
+.flip-page::after { content: ""; position: absolute; inset: 0; pointer-events: none; mix-blend-mode: multiply; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.55 0 0 0 0 0.47 0 0 0 0 0.33 0 0 0 0.32 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E"); }
+.flip-page::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+.flip-page.--left::before { background: linear-gradient(to left, rgba(60,45,25,0.34), rgba(60,45,25,0.08) 4%, rgba(255,255,255,0.12) 9%, transparent 16%); box-shadow: inset 3px 0 0 rgba(120,100,70,0.18); }
+.flip-page.--right::before { background: linear-gradient(to right, rgba(60,45,25,0.34), rgba(60,45,25,0.08) 4%, rgba(255,255,255,0.12) 9%, transparent 16%); box-shadow: inset -3px 0 0 rgba(120,100,70,0.18); }
+.flip button, .flip-tools a { background: none; border: 0; cursor: pointer; color: var(--fg); min-height: 44px; }
+.flip button:disabled { opacity: 0.25; cursor: default; }
+.flip-bar { display: flex; justify-content: center; align-items: center; gap: 1.5rem; font-size: 13px; letter-spacing: 0.18em; }
+.flip-bar button { min-width: 44px; font-size: 1.3rem; }
+.flip-bar span { min-width: 6.5rem; }
+.flip-hint { font-size: 12px; color: #8d877b; }
+.flip-tools { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 2rem; margin-top: 0.75rem; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; }
+.flip-tools a { display: inline-flex; align-items: center; text-decoration: underline; text-underline-offset: 6px; }

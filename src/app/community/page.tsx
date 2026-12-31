@@ -1,7 +1,7 @@
 "use client";
 
 import useReveal from "@/components/useReveal";
-import PdfPreview from "@/components/PdfPreview";
+import FlipBook from "@/components/FlipBook";
 import Photo from "@/components/Photo";
 import JoinForm from "@/components/JoinForm";
 
@@ -28,7 +28,7 @@ export default function Community() {
       <section className="container-clean section-padding">
         <p className="eyebrow reveal" style={{ marginBottom: "1.5rem", textAlign: "center" }}>Read more</p>
         <h2 className="font-serif reveal d1" style={{ fontSize: "clamp(2.1rem,4vw,3.25rem)", fontWeight: 300, textAlign: "center", marginBottom: "2.5rem" }}>Our community initiative.</h2>
-        <PdfPreview title="Kief Community Initiative" file="/kief-community-initiative.pdf" dir="/pdf-preview/community" pages={11} />
+        <FlipBook title="Kief Community Initiative" file="/kief-community-initiative.pdf" dir="/pdf-preview/community" pages={11} />
       </section>
 
       <section id="join" className="container-clean section-padding" style={{ textAlign: "center", scrollMarginTop: "4rem" }}>
